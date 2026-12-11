@@ -1,4 +1,4 @@
-# Runs every 20 minutes: collects votes from the page, and once a day (after bildirim_saati in
+# Runs every 5 minutes: collects votes from the page, and once a day (after bildirim_saati in
 # ayarlar.json, Turkey time) generates the day's ideas and sends the phone notification.
 name: Gunluk fikir
 
@@ -53,8 +53,13 @@ jobs:
             echo "degisti=false" >> "$GITHUB_OUTPUT"
           else
             git commit -m "Otomatik: fikir/oy guncellemesi"
-            git pull --rebase origin main
-            git push origin HEAD:main
+            # Another run may have pushed meanwhile: on a conflict keep this run's freshly written data.
+            for i in 1 2 3; do
+              git pull --rebase -X theirs origin main && git push origin HEAD:main && break
+              git rebase --abort 2>/dev/null || true
+              sleep 5
+              [ "$i" = 3 ] && exit 1
+            done
             echo "degisti=true" >> "$GITHUB_OUTPUT"
           fi
 
@@ -69,7 +74,18 @@ jobs:
           path: docs
 
       - name: Sayfayi yayinla
+        id: yayinla
         if: steps.kaydet.outputs.degisti == 'true' || github.event_name != 'schedule'
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      # GitHub sometimes cannot find the just-uploaded page right away: wait and try once more.
+      - name: Bekle
+        if: steps.yayinla.outcome == 'failure'
+        run: sleep 30
+
+      - name: Sayfayi yayinla (tekrar)
+        if: steps.yayinla.outcome == 'failure'
         uses: actions/deploy-pages@v5
 
       # Any failed step above: push a warning to the phone with a link to this run.
