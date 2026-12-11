@@ -1,117 +1,117 @@
 {
  "tarih": "2026-12-11",
- "uretildi": "2026-12-11T16:50+03:00",
+ "uretildi": "2026-12-11T16:54+03:00",
  "kaynak": "gemini",
  "model": "gemini-3.8-flash",
  "gundem": null,
  "uyarilar": [
-  "Groq gündem araması hata verdi (kod 400)"
+  "Groq gündem araması boş döndü"
  ],
  "fikirler": [
   {
    "tur": "kisa",
-   "baslik": "Onunki ve benimki",
+   "baslik": "Bizim minik sekerler",
    "kalip": "Sahiplenme POV'u",
    "urun": "Dijital kamera",
-   "kim": "ikisi",
-   "ilk_2_saniye": "Sude'nin elinde pembe dijital kamera varken kadraja Taha'nın siyah dijital kameralı eli girer",
-   "ekran_yazisi": "onunki vs benimki 🍬🖤",
+   "kim": "sadece eller",
+   "ilk_2_saniye": "Sude ve Taha'nin elleri yan yana kadraja girer, avuclarinda pembe ve siyah dijital kameralar vardir",
+   "ekran_yazisi": "biri onun biri benim sekerim 🍬📸",
    "cekim": [
-    "Sude'nin elinde renkli kasalı dijital kamera odaklı durur",
-    "Taha kendi siyah dijital kamerasını yanına getirip kameraları hafifçe tokuşturur",
-    "İkisi aynı anda deklanşöre basar ve flaşlar patlar"
+    "Iki el avuclarini acar, pembe ve siyah cebe sigacak boyuttaki kameralar kadraja gelir",
+    "Kameralar birbirine dogru tutulup ayni anda deklansore basilir",
+    "Kameralarin flaslari ayni anda patlar"
    ],
    "sure": "6 sn",
-   "ses": "tatlı, neşeli trend ses",
-   "aciklama": "Bizim şekerler🍬 Biri ona biri bana… Birlikte böyle bir takım olmak istediğin kişiye gönder 🤍",
+   "ses": "viral tatli lo-fi trend ses",
+   "aciklama": "Biri onun biri benim 🍬🤍 Hangi rengi kim kapar? Birlikte ani biriktirmek istedigin kisiye gonder.",
    "zorluk": 1,
    "referans": 1,
-   "id": "2026-12-11-11",
+   "id": "2026-12-11-16",
    "referans_url": "https://www.instagram.com/reel/DWE5gJsDA_5/"
   },
   {
    "tur": "kisa",
-   "baslik": "Telefonu bırak anı yaşa",
+   "baslik": "Telefonu birak ani yasa",
    "kalip": "Anı/duygu",
-   "urun": "5K kamera",
+   "urun": "Dijital kamera",
    "kim": "ikisi",
-   "ilk_2_saniye": "Sude telefonu masaya ekranı kapalı bırakıp eline 5K kamerayı alır",
-   "ekran_yazisi": "telefonunu bir kenara bırak, anın tadını çıkar 🌅",
+   "ilk_2_saniye": "Taha kafede masadaki telefonlari yavasca kenara iter, cebinden minik dijital kamerayi cikarir",
+   "ekran_yazisi": "telefonlari masada biraktik, ani yasamaya geldik 🤍",
    "cekim": [
-    "Sude masadaki telefonu ters çevirip kenara iter ve 5K kamerayı eline alır",
-    "Kameranın ekranından Taha'nın gülümseyen yüzü ve arkadaki gün batımı manzarası görünür",
-    "Taha ve Sude'nin 5K kamerayla birbirlerini gülerek kaydettikleri an"
+    "Telefonlar masanin kenarina itilir, minik dijital kamera masaya konur",
+    "Kameranin kucuk ekranindan Sude'nin icten gulumsemesi gorunur",
+    "Flas patlar ve retro, grenli tatli bir kare olusur"
    ],
-   "sure": "14 sn",
-   "ses": "duygusal, huzurlu trend enstrümantal ses",
-   "aciklama": "Bazen bildirimleri kapatıp sadece anı kaydetmek gerekir 🤍 2027'ye girmeden önce en güzel anlarını kiminle biriktirmek istersin? Etiketle 🥹",
+   "sure": "12 sn",
+   "ses": "duygusal akustik indie melodi",
+   "aciklama": "Bildirimleri kapatip sadece o anin icinde kalmak... 🥹 Bu hissi birlikte yasamak istedigin kisiye yolla.",
    "zorluk": 1,
    "referans": 2,
-   "id": "2026-12-11-12",
+   "id": "2026-12-11-17",
    "referans_url": "https://www.instagram.com/reel/DRfOorHDJJn/"
   },
   {
    "tur": "kisa",
-   "baslik": "Zaman makinesi konsol",
+   "baslik": "En guzel nostaljik hediye",
    "kalip": "Nostalji / 2000'ler",
    "urun": "Retro el konsolu",
-   "kim": "Taha",
-   "ilk_2_saniye": "Taha yılbaşı ağacı altındaki hediye paketini açar, içinden cebe sığan retro konsol çıkar",
-   "ekran_yazisi": "çocukluğumuza dönüyoruz, en nostaljik hediye bu 🕹️",
+   "kim": "ikisi",
+   "ilk_2_saniye": "Sude arkasina sakladigi retro el konsolunu Taha'ya uzatir, Taha sasirip gulumser",
+   "ekran_yazisi": "cocukluguna goturecek o kucuk hediye 🎮🥹",
    "cekim": [
-    "Yılbaşı ağacı dibinde hediye paketinin heyecanla açılışı",
-    "Retro el konsolunun güç tuşuna basılması ve eski piksel oyun ekranının açılması",
-    "Taha'nın oyunu oynarken yüzündeki çocuksu tebessüm"
+    "Sude avucundaki cebe sigan retro konsolu Taha'ya verir",
+    "Taha konsolun acma tusuna basar, ekranda nostaljik piksel acilis animasyonu belirir",
+    "Ikisi yan yana koltukta nostaljik oyuna bakip kikirder"
    ],
-   "sure": "12 sn",
-   "ses": "8-bit retro oyun müziği ile trend geçiş sesi",
-   "aciklama": "Eski oyunlar yüklü bu minik konsol tam bir zaman makinesi 🎮 Çocukken atari başından kalkmadığın o arkadaşını yoruma etiketle 🥹",
+   "sure": "11 sn",
+   "ses": "8-bit nostaljik oyun acilis melodisi",
+   "aciklama": "Buyuduk ama cocuklugumuz hala ayni yerde duruyor 🕹️ Ona bu nostaljiyi hediye etmek istedigin kisiye gonder.",
    "zorluk": 1,
    "referans": 3,
-   "id": "2026-12-11-13",
+   "id": "2026-12-11-18",
    "referans_url": "https://www.instagram.com/reel/DRuv7ZKjEjV/"
   },
   {
    "tur": "kisa",
-   "baslik": "Kavgasız selfie çözümü",
-   "kalip": "Kişilik tipi / relatable",
+   "baslik": "Yilbasi gecesi net selfieler",
+   "kalip": "Paylaşım tetikleyici",
    "urun": "MagSafe arka ekran",
    "kim": "ikisi",
-   "ilk_2_saniye": "Taha ve Sude selfie açısı yüzünden tartışırken Sude bıkkın bir yüz ifadesi yapar",
-   "ekran_yazisi": "birlikte fotoğraf çekilirken kavga etmeme aleti 😭",
+   "ilk_2_saniye": "Yilbasi agacinin isiklari onunde telefonun arkasina miknatısla 'tik' diye MagSafe arka ekran yapisir",
+   "ekran_yazisi": "yilbasi gecesi bulanik on kamerayla cekilmeyelim diye aldigim sey 🎄✨",
    "cekim": [
-    "Taha telefonu tutar ama açıyı ayarlayamaz, Sude ekrana bakıp memnuniyetsizce başını sallar",
-    "Sude MagSafe arka ekranı 'çıt' diye telefonun arkasına mıknatısla yapıştırır",
-    "Arka kamerayla poz verirken ikisi de manyetik ekranda kendilerini görüp anında gülümser"
+    "MagSafe arka ekran telefonun arkasina miknatisla takilir ve acilir",
+    "Taha ve Sude arka kamerayi kendilerine cevirip ekranda kendilerini gorerek poz verir",
+    "Arka kameranin sundugu netlikte yilbasi agaci onunde kusursuz kare yakalanir"
    ],
    "sure": "9 sn",
-   "ses": "komik diyalog / eğlenceli trend ses",
-   "aciklama": "Her fotoğrafta 'bir de beni çek, bu açı kötü' tartışması yaşayan çiftler burada mı? 😂 MagSafe arka ekranla artık herkes kadrajda. Sevgiline gizli mesaj olarak gönder 🤭",
+   "ses": "yilbasi canlari iceren enerjik trend pop ses",
+   "aciklama": "Yilbasi gecesi bulanik selfielere veda ediyoruz 🎄🎁 Bu reelsi yilbasi fotograflarimizi cekecek kisiye gonderiyoruz!",
    "zorluk": 1,
    "referans": null,
-   "id": "2026-12-11-14"
+   "id": "2026-12-11-19"
   },
   {
    "tur": "kisa",
-   "baslik": "Erkek arkadaşa yılbaşı hediyesi",
-   "kalip": "Hediye sorusu",
+   "baslik": "Tatili belgesele ceviren o sevgili",
+   "kalip": "Kişilik tipi / relatable",
    "urun": "Aksiyon kamerası",
-   "kim": "Sude",
-   "ilk_2_saniye": "Sude elinde kırmızı kurdeleli kutuyla kameraya fısıldayarak bakar",
-   "ekran_yazisi": "erkek arkadaşına yılbaşında ne alacağını bilmeyen kızlar toplansın 🎁",
+   "kim": "ikisi",
+   "ilk_2_saniye": "Taha montuna aksiyon kamerasini sabitlemis hevesle onden hizli hizli yurur, Sude arkadan bakar",
+   "ekran_yazisi": "her yuruyusu aksiyon belgeseline ceviren o erkek 🏃‍♂️📹",
    "cekim": [
-    "Sude yılbaşı süsleri önünde aksiyon kamerasını kutusundan çıkarıp gösterir",
-    "Hızlı geçişle kameranın Taha'nın arabasının torpidosuna ve bisiklet gidonuna takılı hâlleri görünür",
-    "Sude kamerayı ekrana doğru uzatıp 'aradıgın hediye bu' der gibi göz kırpar"
+    "Taha aksiyon kamerasini montunun fermuarina takar ve kaydi baslatir",
+    "Aksiyon kamerasinin genis acisindan Sude'nin komik ve bıkkın tebessumu gorunur",
+    "Taha arkasina bakmadan maceraya devam eder, Sude kameraya el sallar"
    ],
-   "sure": "8 sn",
-   "ses": "yılbaşı temalı ritmik trend ses",
-   "aciklama": "Kaska, bisiklete, arabaya takılan aksiyon kamerası ile bu yılbaşında hediyenin kralını vermiş olacaksın 🏎️ Yılbaşı hediyesi arayan arkadaşına gönder, kurtulsun!",
+   "sure": "10 sn",
+   "ses": "sitcom tarzı eglenceli viral replik/trend fon",
+   "aciklama": "Sakin bir yuruyus bile onun icin macera parkuru 😂 Senin sevgilin hangisi? Yorumlarda bulusalim 👇",
    "zorluk": 1,
    "referans": null,
-   "id": "2026-12-11-15"
+   "id": "2026-12-11-20"
   }
  ],
  "yogun": false,
- "son_no": 15
+ "son_no": 20
 }
