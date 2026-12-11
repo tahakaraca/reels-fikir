@@ -5,7 +5,7 @@ Bildirime dokununca fikir sayfası açılır. Bilgisayarının açık olması ge
 
 ## Fikir sayfası
 - **👍 Çekelim**: fikri beğendin. Bu tarzdaki fikirler daha sık gelir, fikir "Çekilecekler" sekmesine eklenir.
-- **👎 Ele**: fikri beğenmedin. Benzer fikirler bir daha gelmez. Yanlışlıkla bastıysan "↩ Geri al".
+- **👎 Ele**: fikri beğenmedin. Benzer fikirler bir daha gelmez. Fikir listeden kalkar ve **Elenen** sekmesine gider; orada sadece başlıklar görünür, başlığa dokununca ayrıntısı açılır. Yanlışlıkla elediysen o sayfada "↩ Geri al"a bas.
 - **🎬 Çekildi**: videoyu çektin. Üstteki aylık sayaç bir artar (hedef: ayda 20 kısa + 5 ürün videosu).
 - **kopyala**: ekran yazısını ya da Instagram açıklamasını kopyalar.
 - **▶ Referans video**: fikrin uyarlandığı Rose and Roses videosunu Instagram'da açar.
@@ -57,7 +57,12 @@ Depoda üstteki **Actions** sekmesi → soldan **Gunluk fikir** → sağdaki **R
 - Kota uyarıları genelde ertesi gün kendiliğinden düzelir. "Anahtar geçersiz" uyarısında yeni anahtar alıp GitHub'a eklemek gerekir (aşağıda).
 
 ## Gündem araması (Groq)
-Her sabah Groq adlı ücretsiz bir yapay zekâ internette Türkiye'deki Reels/TikTok akımlarını ve gündemi arar. Bulduklarını fikir sayfasında **📈 Bu haftanın gündemi** başlığı altında görürsün; fikirlerin en az ikisi bunlara dayanır. Bu adım çalışmazsa fikirler yine gelir, sadece gündemsiz olur.
+Her sabah Groq adlı ücretsiz bir yapay zekâ internette Türkiye'deki Reels/TikTok akımlarını ve gündemi arar. Bulduklarını fikir sayfasında **📈 Bu haftanın gündemi** başlığı altında görürsün:
+- **🔥** işaretli maddelerin kaynağı bulunmuştur (yanındaki "kaynak ↗" ile açabilirsin). **doğrulanmamış** yazanlar yapay zekânın tahminidir; ilham olarak kullan.
+- Bir maddeden fikir üretildiyse altında **→ Fikir: …** bağlantısı olur, dokununca o fikre gider. Fikre dönüşmemiş maddede **✨ Fikre çevir**'e basarsan 5–15 dk içinde o maddeden 1 çekime hazır fikir gelir.
+- Gündemden gelen fikirlerde **📈 gündemden** etiketi vardır.
+- **Gündem yoğun günler:** Kaynağı bulunan güçlü akım sayısı 5 ve üstündeyse o gün 10 fikir gelir (8'i gündem ağırlıklı yapay zekâdan, 2'si hazır fikir bankasından); bildirimde "🔥 Gündem yoğun" yazar. Sayılar ayarlar.json'daki `yogun_gun_…` satırlarından değişir.
+- Bu adım çalışmazsa fikirler yine gelir, sadece gündemsiz olur.
 
 ## Diğer cihazlar (iPad, MacBook, Sude'nin iPhone'u)
 Bildirim ve oylar ortaktır: kim hangi cihazdan 👍 / 👎 / 🎬 basarsa herkesin sayfasında görünür (5–15 dk içinde).

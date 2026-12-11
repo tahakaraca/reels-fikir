@@ -169,12 +169,13 @@ function gundemBox(d, data) {
     if (ideas.length) action = ideas.map((i) => `<a class="gundem-link" href="#k-${esc(i.id)}">→ Fikir: ${esc(i.baslik)}</a>`).join("");
     else if (waiting) action = `<span class="gundem-link">⏳ Fikre çevriliyor…</span>`;
     else if (d === S.days[0]) action = `<button class="cevir" data-cevir="${no}">✨ Fikre çevir</button>`;
-    const text = esc(g).replace(/\(?(https?:\/\/[^\s()]+)\)?/g, (_, u) => ` <a class="kaynak" href="${u}" target="_blank" rel="noopener">kaynak ↗</a>`);
+    const flag = g.startsWith("🔥") ? "" : `<span class="dogrulanmadi">doğrulanmamış</span> `;
+    const text = flag + esc(g).replace(/\(?(https?:\/\/[^\s()]+)\)?/g, (_, u) => ` <a class="kaynak" href="${u}" target="_blank" rel="noopener">kaynak ↗</a>`);
     return `<li><span class="no">${no}.</span> ${text}${action ? `<div>${action}</div>` : ""}</li>`;
   }).join("");
   const used = data.gundem.filter((_, n) => data.fikirler.some((i) => i.gundem_no === n + 1)).length;
   return `<details class="gundem" ${S.gundemOpen ? "open" : ""}><summary>📈 Bu haftanın gündemi (${data.gundem.length} akım, ${used} tanesi fikirde)</summary>
-    <p class="ipucu">🔥 = bu hafta gerçekten viral. Fikre dönüşmemiş bir akımı "✨ Fikre çevir" ile 1 çekime hazır fikre çevirebilirsin.</p>
+    <p class="ipucu">🔥 = kaynağı bulunan, gerçekten yayılmış akım. "doğrulanmamış" = yapay zekânın tahmini, kaynağı yok; ilham olarak kullan. Fikre dönüşmemiş bir akımı "✨ Fikre çevir" ile 1 çekime hazır fikre çevirebilirsin.</p>
     <ul>${items}</ul></details>`;
 }
 

@@ -231,7 +231,9 @@ def build_prompt(ctx):
                      "; ".join(f"{d.isoformat()} {n}" for d, n in ctx["special"]))
     if ctx.get("gundem"):
         k = ctx.get("gundem_min", 2)
-        lines += ["", "## Bu haftanın Türkiye gündemi ve akımları (web aramasından; 🔥 = bu hafta gerçekten viral)",
+        lines += ["", "## Bu haftanın Türkiye gündemi ve akımları (web aramasından)",
+                  "🔥 olanların kaynağı var, gerçekten yayılmış. 🔥 olmayanlar DOĞRULANMAMIŞ: gerçek bir akımmış gibi "
+                  "anlatma ('herkes bunu yapıyor' deme), sadece fikir ilhamı olarak kullan.",
                   ("Uygunsa bunlardan yararlan:" if ctx.get("istek") else
                    f"Kısa fikirlerden en az {k} tanesi bu maddelerden birine dayansın; her biri FARKLI bir maddeye, "
                    "önce 🔥 olanlar."),
@@ -422,6 +424,8 @@ def get_trends(key, today, models, uyarilar):
         m = re.match(r"(?i)^(g[uü][cç]l[uü]|zay[ıi]f)\s*[|:–-]?\s*(.+)", ln)
         body = (m.group(2) if m else ln).strip(" |-–")
         url = re.search(r"https?://[^\s|)\]]+", body)
+        if url and re.search(r"//(www\.)?(example|kaynak|site|domain)\.|kaynak-adresi|localhost", url.group(0), re.I):
+            url = None  # placeholder addresses are not a source
         body = re.sub(r"\s*\|?\s*\(?(kaynak:?)?\s*https?://[^\s|)\]]+\)?", "", body, flags=re.I).strip(" |-–")
         strong = bool(m and m.group(1).lower().startswith("g") and url)  # strong only with a source
         lines.append(("🔥 " if strong else "") + body + (f" ({url.group(0)})" if url else ""))

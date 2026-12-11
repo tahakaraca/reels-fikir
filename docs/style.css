@@ -48,6 +48,7 @@ main { padding: 12px 12px 80px; max-width: 680px; margin: 0 auto; }
 .gundem li { padding: 8px 0; border-top: 1px solid var(--line); }
 .gundem .no { color: var(--muted); }
 .gundem .kaynak { color: var(--muted); font-size: 13px; }
+.dogrulanmadi { font-size: 11px; background: var(--chip); color: var(--muted); border-radius: 6px; padding: 1px 6px; }
 .gundem-link { display: inline-block; margin-top: 4px; color: var(--accent); font-weight: 600; text-decoration: none; }
 .cevir { margin-top: 6px; border: 1px solid var(--accent); background: none; color: var(--accent); font: inherit;
   font-size: 14px; font-weight: 600; border-radius: 8px; padding: 4px 10px; }
