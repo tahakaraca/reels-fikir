@@ -227,6 +227,10 @@ def build_prompt(ctx):
     if ctx["special"]:
         lines.append("Yaklaşan özel günler (en az bir fikir buna uygun olsun): " +
                      "; ".join(f"{d.isoformat()} {n}" for d, n in ctx["special"]))
+    if ctx.get("gundem"):
+        lines += ["", "## Bu haftanın Türkiye gündemi ve akımları (web aramasından)",
+                  "Kısa fikirlerden en az 2 tanesi bunlardan birine dayansın (uygun olanları seç, zorlama):"]
+        lines += [f"- {g}" for g in ctx["gundem"]]
     if ctx["liked"]:
         lines += ["", "## Beğenilen/çekilen fikirler (bu tarzdan daha çok üret, ama aynısını tekrarlama)"]
         lines += [f"- {i['baslik']} | {i['kalip']} | {i['urun']}" for i in ctx["liked"][-25:]]
@@ -260,8 +264,17 @@ def build_prompt(ctx):
     return "\n".join(lines)
 
 
-def ask_gemini(ctx, key, models):
+def gemini_reason(code, msg):
+    if "API_KEY_INVALID" in msg or code in (401, 403):
+        return "Gemini anahtarı geçersiz (yenisini al, GitHub'a ekle)"
+    if code == 429:
+        return "Gemini günlük ücretsiz kotası doldu"
+    return f"Gemini hata verdi (kod {code})"
+
+
+def ask_gemini(ctx, key, models, uyarilar):
     prompt = build_prompt(ctx)
+    last_reason = None
     tried = []
     candidates = list(models)
     for attempt in range(2):
@@ -280,14 +293,17 @@ def ask_gemini(ctx, key, models):
                 except urllib.error.HTTPError as e:
                     msg = e.read().decode("utf-8", "replace")[:300]
                     log(f"gemini {model} HTTP {e.code}: {msg}")
+                    last_reason = gemini_reason(e.code, msg)
                     if "API_KEY_INVALID" in msg or e.code in (401, 403):
                         log("API key rejected: using bank")
+                        uyarilar.append(last_reason)
                         return None, None
                     if e.code == 400 and use_schema:
                         continue  # retry without schema
                     break
                 except Exception as e:  # noqa: BLE001 - any failure falls back to the bank
                     log(f"gemini {model} error: {type(e).__name__}: {e}")
+                    last_reason = "Gemini'ye ulaşılamadı ya da cevabı bozuktu"
                     if use_schema:
                         continue
                     break
@@ -298,7 +314,57 @@ def ask_gemini(ctx, key, models):
             except Exception as e:  # noqa: BLE001
                 log(f"model discovery failed: {e}")
                 break
+    uyarilar.append(last_reason or "Gemini fikir üretemedi")
     return None, None
+
+
+# ---------- trends (Groq browser search) ----------
+
+def get_trends(key, today, models, uyarilar):
+    """Asks a Groq model with built-in browser search for this week's Turkish Reels/TikTok trends."""
+    prompt = (
+        f"Bugün {today.isoformat()}. Web'de ara: bu hafta Türkiye'de Instagram Reels ve TikTok'ta viral olan akımlar, "
+        "trend sesler/şarkılar, video formatları ve herkesin konuştuğu gündem konuları (dizi, maç, olay, hava, özel gün). "
+        "Hediye, kamera, teknoloji, çiftler, nostalji ve oyunla ilgili olanlara öncelik ver. "
+        "Bulamadığın şeyi uydurma; emin olmadığın tarihli bilgiyi yazma. "
+        "En sonda 'GUNDEM:' yazan bir satır koy ve altına en fazla 8 madde yaz, her madde tek satır: "
+        "akım/konu - kısaca ne olduğu - bir kamera/teknoloji hediye mağazasının Reels'ine nasıl uyarlanır."
+    )
+    reason = None
+    for model in models:
+        body = {"model": model, "messages": [{"role": "user", "content": prompt}],
+                "tools": [{"type": "browser_search"}], "tool_choice": "required",
+                "reasoning_effort": "low", "max_completion_tokens": 4000}
+        req = urllib.request.Request("https://api.groq.com/openai/v1/chat/completions",
+                                     data=json.dumps(body).encode("utf-8"),
+                                     headers={"Content-Type": "application/json", "Authorization": f"Bearer {key}",
+                                              "User-Agent": "reels-fikir/1.0"}, method="POST")
+        try:
+            with urllib.request.urlopen(req, timeout=180) as r:
+                data = json.loads(r.read().decode("utf-8"))
+            text = data["choices"][0]["message"].get("content") or ""
+            text = re.sub(r"【[^】]*】", "", text)
+            if "GUNDEM:" in text:
+                text = text.rsplit("GUNDEM:", 1)[1]
+            lines = [ln.strip(" *-•\t") for ln in text.strip().splitlines() if ln.strip(" *-•\t")]
+            lines = [re.sub(r"^\d+[.)]\s*", "", ln) for ln in lines][:8]
+            if lines:
+                log(f"trends ok: {model} ({len(lines)} items)")
+                return lines
+            reason = "Groq gündem araması boş döndü"
+        except urllib.error.HTTPError as e:
+            msg = e.read().decode("utf-8", "replace")[:300]
+            log(f"groq {model} HTTP {e.code}: {msg}")
+            if e.code == 401:
+                uyarilar.append("Groq anahtarı geçersiz (yenisini al, GitHub'a ekle)")
+                return None
+            reason = ("Groq günlük ücretsiz kotası doldu" if e.code == 429 else
+                      f"Groq gündem araması hata verdi (kod {e.code})")
+        except Exception as e:  # noqa: BLE001 - trends are optional
+            log(f"groq {model} error: {type(e).__name__}: {e}")
+            reason = "Groq'a ulaşılamadı"
+    uyarilar.append(reason or "Gündem araması yapılamadı")
+    return None
 
 
 # ---------- fallback bank ----------
@@ -405,10 +471,17 @@ def notify(topic, day, url):
     title = f"🎬 Bugünün {len(kisa)} Reels fikri" + (" + ürün videosu" if urun else "")
     lines = [f"{n}. {i['baslik']} ({i['urun']}, {i['sure']})" for n, i in enumerate(kisa, 1)]
     lines += [f"🎥 Ürün videosu: {i['baslik']}" for i in urun]
+    if day.get("gundem"):
+        lines.append("📈 Gündem araması yapıldı")
     if day.get("kaynak") == "yedek":
         lines.append("(Bugün yedek fikir bankasından)")
+    lines += [f"⚠️ {u}" for u in day.get("uyarilar", [])]
     lines.append("Tam liste için dokun 👆")
-    payload = {"topic": topic, "title": title, "message": "\n".join(lines), "tags": ["clapper"]}
+    payload = {"topic": topic, "title": title, "message": "\n".join(lines),
+               "tags": ["clapper", "warning"] if day.get("uyarilar") else ["clapper"]}
+    if day.get("uyarilar"):
+        payload["title"] = "⚠️ " + title + " (uyarı var)"
+        payload["priority"] = 4
     if url:
         payload["click"] = f"{url}#{day['tarih']}"
         payload["actions"] = [{"action": "view", "label": "Fikirleri aç", "url": payload["click"]}]
@@ -490,10 +563,21 @@ def main():
                used_bank={i.get("bank_id") for i in all_ideas if i.get("bank_id")},
                disliked_bank={i.get("bank_id") for i in disliked if i.get("bank_id")})
 
+    uyarilar = []
+    groq_key = os.environ.get("GROQ_API_KEY", "").strip()
+    ctx["gundem"] = None
+    if groq_key:
+        ctx["gundem"] = get_trends(groq_key, today, cfg.get("groq_modelleri", ["openai/gpt-oss-120b", "openai/gpt-oss-20b"]),
+                                   uyarilar)
+    else:
+        log("no GROQ_API_KEY: skipping trends")
+
     kisa, urun, model = [], [], None
     key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not key:
+        uyarilar.append("Gemini anahtarı yok: fikirler yedek bankadan")
     if key:
-        items, model = ask_gemini(ctx, key, cfg.get("gemini_modelleri", ["gemini-3.8-flash"]))
+        items, model = ask_gemini(ctx, key, cfg.get("gemini_modelleri", ["gemini-3.8-flash"]), uyarilar)
         avoid = recent_titles + [i["baslik"] for i in disliked]
         for raw in items or []:
             tur = raw.get("tur") if isinstance(raw, dict) and raw.get("tur") in ("kisa", "urun") else "kisa"
@@ -534,8 +618,11 @@ def main():
         fikirler.append(idea)
 
     kaynak = "gemini" if model and from_bank == 0 else ("karisik" if model else "yedek")
+    if model and from_bank:
+        uyarilar.append(f"Gemini'nin {from_bank} fikri elendi, yerine yedek bankadan geldi")
     day = {"tarih": today.isoformat(), "uretildi": now.isoformat(timespec="minutes"),
-           "kaynak": kaynak, "model": model, "fikirler": fikirler}
+           "kaynak": kaynak, "model": model, "gundem": ctx["gundem"], "uyarilar": uyarilar,
+           "fikirler": fikirler}
     write_json(out_path, day)
     index = read_json(DOCS_DATA / "index.json", {"gunler": []})
     index["gunler"] = sorted(set(index["gunler"]) | {today.isoformat()}, reverse=True)

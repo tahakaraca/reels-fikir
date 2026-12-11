@@ -121,7 +121,10 @@ function render() {
   if (S.tab === "bugun") {
     const d = S.openDay || S.days[0];
     const data = S.dayData[d];
-    main.innerHTML = `<div class="gun-baslik">${fmtDay(d)}${data?.kaynak === "yedek" ? " · yedek fikir bankasından" : ""}</div>` +
+    const uyari = (data?.uyarilar || []).map((u) => `<div class="uyari">⚠️ ${esc(u)}</div>`).join("");
+    const gundem = data?.gundem?.length
+      ? `<details class="gundem"><summary>📈 Bu haftanın gündemi (${data.gundem.length})</summary><ul>${data.gundem.map((g) => `<li>${esc(g)}</li>`).join("")}</ul></details>` : "";
+    main.innerHTML = `<div class="gun-baslik">${fmtDay(d)}${data?.kaynak === "yedek" ? " · yedek fikir bankasından" : ""}</div>` + uyari + gundem +
       (data ? data.fikirler.map(card).join("") : `<p class="bos">Bu gün bulunamadı.</p>`);
   } else if (S.tab === "cekilecek") {
     const items = allIdeas().filter((i) => { const v = eff(i.id); return v.oy === "like" && !v.cekildi; });

@@ -38,6 +38,7 @@ jobs:
       - name: Fikir uret
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           ZORLA: ${{ github.event.inputs.zorla }}
         run: python3 scripts/fikir_uret.py
@@ -70,3 +71,20 @@ jobs:
       - name: Sayfayi yayinla
         if: steps.kaydet.outputs.degisti == 'true' || github.event_name != 'schedule'
         uses: actions/deploy-pages@v5
+
+      # Any failed step above: push a warning to the phone with a link to this run.
+      - name: Hata bildirimi
+        if: failure()
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python3 - <<'EOF'
+          import json, os, urllib.request
+          payload = {"topic": os.environ["NTFY_TOPIC"], "title": "⚠️ Reels fikir uygulaması hata verdi",
+                     "message": "Bir adım çalışmadı. Fikirler gelmemiş olabilir. Ayrıntı için dokun (Claude'a bu bağlantıyı gösterebilirsin).",
+                     "tags": ["warning"], "priority": 4, "click": os.environ["RUN_URL"]}
+          req = urllib.request.Request("https://ntfy.sh/", data=json.dumps(payload).encode(),
+                                       headers={"Content-Type": "application/json"})
+          urllib.request.urlopen(req, timeout=30)
+          EOF

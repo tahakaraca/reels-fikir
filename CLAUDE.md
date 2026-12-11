@@ -2,7 +2,8 @@
 
 Daily Instagram Reels idea generator for Taha and Sude (content for a camera/tech gift shop).
 GitHub Actions (`.github/workflows/calis.yml`, every 20 min) collects page votes from ntfy and, once a day after
-`bildirim_saati` (Turkey time) in `ayarlar.json`, asks the Gemini free tier for ideas, falls back to `data/bank.json`,
+`bildirim_saati` (Turkey time) in `ayarlar.json`, asks Groq (gpt-oss + built-in browser_search) for this week's
+trends, asks the Gemini free tier for ideas (Gemini free tier has no Search grounding), falls back to `data/bank.json`,
 writes `docs/data/gun/YYYY-MM-DD.json`, pushes an ntfy notification and deploys `docs/` to GitHub Pages.
 
 ## Working with the user
@@ -11,7 +12,7 @@ writes `docs/data/gun/YYYY-MM-DD.json`, pushes an ntfy notification and deploys 
 - Free services only. No Instagram automation, login or scraping.
 
 ## Secrets
-- `GEMINI_API_KEY` and `NTFY_TOPIC` live only in GitHub repo secrets. Never print, log, commit or ask the user to paste them in chat.
+- `GEMINI_API_KEY`, `GROQ_API_KEY` and `NTFY_TOPIC` live only in GitHub repo secrets. Never print, log, commit or ask the user to paste them in chat.
 - The vote topic in `docs/data/site.json` is public by design (the page posts to it).
 - `TALIMAT.md` and `BASLA.md` contain personal details and are git-ignored; keep them out of the repo.
 

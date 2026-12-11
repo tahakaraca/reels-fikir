@@ -42,9 +42,23 @@ Depoda üstteki **Actions** sekmesi → soldan **Gunluk fikir** → sağdaki **R
 - Yeniden başlatmak: aynı yerde **Enable workflow**.
 - Telefondan bildirimi susturmak için ntfy uygulamasında konuya uzun basıp sessize alabilirsin.
 
+## Uyarı bildirimleri
+- Bir şey ters giderse sabahki bildirimin başlığında **⚠️ … (uyarı var)** yazar, mesajın altında da sebebi yazar. Örneğin "Gemini günlük ücretsiz kotası doldu", "Groq anahtarı geçersiz". Fikirler yine gelir; yapay zekâ çalışmazsa yedek bankadan gelir. Uyarılar fikir sayfasında da sarı kutuda görünür.
+- Uygulamanın kendisi bozulursa ayrıca **"⚠️ Reels fikir uygulaması hata verdi"** bildirimi gelir. Bildirime dokununca GitHub'daki hata sayfası açılır; o bağlantıyı Claude'a gösterebilirsin.
+- Kota uyarıları genelde ertesi gün kendiliğinden düzelir. "Anahtar geçersiz" uyarısında yeni anahtar alıp GitHub'a eklemek gerekir (aşağıda).
+
+## Gündem araması (Groq)
+Her sabah Groq adlı ücretsiz bir yapay zekâ internette Türkiye'deki Reels/TikTok akımlarını ve gündemi arar. Bulduklarını fikir sayfasında **📈 Bu haftanın gündemi** başlığı altında görürsün; fikirlerin en az ikisi bunlara dayanır. Bu adım çalışmazsa fikirler yine gelir, sadece gündemsiz olur.
+
+## Diğer cihazlar (iPad, MacBook, Sude'nin iPhone'u)
+Bildirim ve oylar ortaktır: kim hangi cihazdan 👍 / 👎 / 🎬 basarsa herkesin sayfasında görünür (20 dk içinde).
+- **iPhone / iPad:** App Store'dan **ntfy** kur → aç, bildirim iznine **İzin Ver** → sağ üst **+** → bildirim konusunu yaz (bilgisayardaki `GIZLI_BILDIRIM_KONUSU.txt` dosyasında) → **Subscribe**. Sayfayı ana ekrana eklemek için Safari'de sayfayı aç → **paylaş** (yukarı oklu kare) → **Ana Ekrana Ekle** → **Ekle**.
+- **MacBook:** ntfy'nin Mac uygulaması yok; tarayıcıdan kullanılır. Safari ya da Chrome'da **ntfy.sh/app** aç → **Subscribe to topic** → konuyu yaz → **Subscribe** → bildirim izni sorunca **İzin Ver**. Fikir sayfasını Dock'a eklemek için Safari'de sayfayı aç → üst menüde **Dosya → Dock'a Ekle**.
+- Konu adını Sude'ye yüz yüze ya da AirDrop ile ver; herkese açık bir yere yazma.
+
 ## Bilmen gerekenler
 - **Gizlilik**: Depo ve fikir sayfası herkese açıktır (ücretsiz kalması için). Bağlantıyı bilmeyen bulamaz, arama motorlarına kapalıdır, ama bağlantıyı kime verirsen o da görür. İçinde yalnızca fikirler ve "Taha/Sude" isimleri var; gizli bilgi koyma.
 - **Bildirim konusu**: ntfy'deki konu adını bilen herkes bildirimleri görebilir. Konu adı uzun ve rastgele; kimseyle paylaşma.
 - **Gemini (yapay zekâ)**: Ücretsiz sürüm kullanılıyor. Google ücretsiz sürümde gönderilen metni ürünlerini geliştirmek için kullanabilir; gönderilen şey yalnızca ürün listesi ve fikir başlıkları.
 - **Yapay zekâ çalışmazsa** (kota biterse, anahtar silinirse) fikirler 269 fikirlik yedek bankadan gelir; sayfada "yedek fikir bankasından" yazar. Hiçbir gün boş geçmez.
-- Gemini anahtarını değiştirmek: depoda **Settings** → **Secrets and variables** → **Actions** → **GEMINI_API_KEY** → kalem simgesi → yeni anahtarı yapıştır → **Update secret**.
+- Gemini ya da Groq anahtarını değiştirmek: depoda **Settings** → **Secrets and variables** → **Actions** → **GEMINI_API_KEY** (ya da **GROQ_API_KEY**) → kalem simgesi → yeni anahtarı yapıştır → **Update secret**. Gemini anahtarı aistudio.google.com/apikey, Groq anahtarı console.groq.com/keys adresinden alınır.
