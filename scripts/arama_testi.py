@@ -1,4 +1,4 @@
-"""One-off check: which Gemini models allow Google Search grounding on this (free) key.
+﻿"""One-off check: which Gemini models allow Google Search grounding on this (free) key.
 Prints only status, error text from Google and a short answer; never the key."""
 import json
 import os
@@ -6,9 +6,9 @@ import urllib.error
 import urllib.request
 
 KEY = os.environ["GEMINI_API_KEY"].strip()
-MODELS = ["gemini-2.5-flash-lite", "gemini-2.5-flash", "gemini-3.1-flash-lite", "gemini-3.6-flash", "gemini-3.8-flash"]
-PROMPT = ("Bu hafta Türkiye'de Instagram Reels ve TikTok'ta viral olan akımlar, trend sesler ve video formatları neler? "
-          "5 madde, kısa, her birinde kaynak.")
+MODELS = ["gemini-3.5-flash-lite", "gemini-3.5-flash"]
+PROMPT = ("Bu hafta TÃ¼rkiye'de Instagram Reels ve TikTok'ta viral olan akÄ±mlar, trend sesler ve video formatlarÄ± neler? "
+          "5 madde, kÄ±sa, her birinde kaynak.")
 
 for model in MODELS:
     body = {"contents": [{"role": "user", "parts": [{"text": PROMPT}]}], "tools": [{"google_search": {}}]}
