@@ -1,0 +1,16 @@
+{
+  "bildirim_saati": "08:30",
+  "gunluk_kisa_fikir": 5,
+  "urun_videosu_gunu": "pazartesi",
+  "urun_videosu_sayisi": 1,
+  "aylik_hedef_kisa": 20,
+  "aylik_hedef_urun": 5,
+  "ilk_etap_referans": true,
+  "ilk_etap_gunluk_referans": 3,
+  "tekrar_kontrol_gun": 60,
+  "gemini_modelleri": ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.1-flash-lite"],
+  "ozel_gunler": [
+    {"tarih": "2027-03-09", "ad": "Ramazan Bayramı (tarihi kontrol et)"},
+    {"tarih": "2027-05-16", "ad": "Kurban Bayramı (tarihi kontrol et)"}
+  ]
+}

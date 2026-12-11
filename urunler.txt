@@ -1,0 +1,14 @@
+# ÜRÜN LİSTESİ
+# Her satır bir ürün. Biçim:   Ürün adı | öne çıkan özellikler (virgülle ayır)
+# "#" ile başlayan satırlar not satırıdır, uygulama okumaz.
+# Yeni ürün gelince alta bir satır ekle. Satışı biten ürünün başına # koy.
+# Özellikleri kutudan ya da satış sitesinden doğru yaz: ürün videosu fikirleri bunları kullanır.
+
+8K kamera | 8K çözünürlük
+5K kamera | 5K çözünürlük
+4K kamera | 4K çözünürlük
+Aksiyon kamerası | kaska, bisiklete, arabaya takılabilir
+MagSafe arka ekran | telefonun arkasına mıknatısla takılır, arka kamerayla çekerken kendini görürsün
+Dijital kamera | cebe sığacak kadar küçük, renkli kasa, flaşlı retro kareler
+Retro el konsolu | eski oyunlar yüklü, cebe sığar
+Kablosuz mikrofon | DJI benzeri, yakaya takılır, kablosuz, telefona bağlanır

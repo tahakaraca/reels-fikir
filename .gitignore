@@ -1,0 +1,6 @@
+# Setup notes with personal details: stay on this computer only
+TALIMAT.md
+BASLA.md
+GIZLI_*.txt
+__pycache__/
+.claude/

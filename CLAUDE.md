@@ -1,0 +1,23 @@
+# Reels idea app
+
+Daily Instagram Reels idea generator for Taha and Sude (content for a camera/tech gift shop).
+GitHub Actions (`.github/workflows/calis.yml`, every 20 min) collects page votes from ntfy and, once a day after
+`bildirim_saati` (Turkey time) in `ayarlar.json`, asks the Gemini free tier for ideas, falls back to `data/bank.json`,
+writes `docs/data/gun/YYYY-MM-DD.json`, pushes an ntfy notification and deploys `docs/` to GitHub Pages.
+
+## Working with the user
+- Speak **Turkish**. The user is **not a developer**: plain words, no jargon, step-by-step screen-by-screen instructions.
+- Code, identifiers and code comments in **English** (user-facing text and data in Turkish).
+- Free services only. No Instagram automation, login or scraping.
+
+## Secrets
+- `GEMINI_API_KEY` and `NTFY_TOPIC` live only in GitHub repo secrets. Never print, log, commit or ask the user to paste them in chat.
+- The vote topic in `docs/data/site.json` is public by design (the page posts to it).
+- `TALIMAT.md` and `BASLA.md` contain personal details and are git-ignored; keep them out of the repo.
+
+## Layout
+- `urunler.txt`, `ayarlar.json`: user-editable product list and settings.
+- `scripts/fikir_uret.py`: generator (stdlib only). `scripts/oylari_topla.py`: vote collector.
+- `scripts/build_bank.py`: rebuilds `data/bank.json` + `data/referanslar.json` from ANALIZ.md / ORNEK_FIKIRLER.md and templates.
+- `docs/`: the phone page (index.html, app.js, style.css) and generated data.
+- Test locally without network side effects: `$env:DRY_RUN='1'; $env:TARIH='2026-12-14'; python scripts/fikir_uret.py`, then delete the test day file and reset `docs/data/index.json`.

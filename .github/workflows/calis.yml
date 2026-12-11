@@ -1,0 +1,72 @@
+# Runs every 20 minutes: collects votes from the page, and once a day (after bildirim_saati in
+# ayarlar.json, Turkey time) generates the day's ideas and sends the phone notification.
+name: Gunluk fikir
+
+on:
+  schedule:
+    - cron: "*/20 * * * *"
+  workflow_dispatch:
+    inputs:
+      zorla:
+        description: "Bugünün fikirlerini şimdi (yeniden) üret ve bildirim gönder"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: calis
+  cancel-in-progress: false
+
+jobs:
+  calis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Oylari topla
+        run: python3 scripts/oylari_topla.py || echo "oy toplama atlandı"
+
+      - name: Fikir uret
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          ZORLA: ${{ github.event.inputs.zorla }}
+        run: python3 scripts/fikir_uret.py
+
+      - name: Kaydet
+        id: kaydet
+        run: |
+          git config user.name "fikir-robotu"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A docs/data
+          if git diff --cached --quiet; then
+            echo "degisti=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Otomatik: fikir/oy guncellemesi"
+            git pull --rebase origin main
+            git push origin HEAD:main
+            echo "degisti=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Sayfayi hazirla
+        if: steps.kaydet.outputs.degisti == 'true' || github.event_name != 'schedule'
+        uses: actions/configure-pages@v6
+
+      - name: Sayfayi yukle
+        if: steps.kaydet.outputs.degisti == 'true' || github.event_name != 'schedule'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs
+
+      - name: Sayfayi yayinla
+        if: steps.kaydet.outputs.degisti == 'true' || github.event_name != 'schedule'
+        uses: actions/deploy-pages@v5
