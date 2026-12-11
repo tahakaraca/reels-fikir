@@ -232,10 +232,8 @@ def build_prompt(ctx):
     if ctx.get("gundem"):
         k = ctx.get("gundem_min", 2)
         lines += ["", "## Bu haftanın Türkiye gündemi ve akımları (web aramasından)",
-                  "🔥 olanların kaynağı var, gerçekten yayılmış. 🔎 olanlar Türkiye'de bugün Google'da gerçekten çok "
-                  "aranan konular (Reels akımı değil): ürünlere doğal bağlanabiliyorsa (maç izleme anı, dizi finali, kar, "
-                  "özel gün gibi) 1-2 fikirde kullan, siyaset/ölüm/kaza gibi hassas konuları ASLA kullanma, uymuyorsa zorlama. "
-                  "İşaretsiz olanlar DOĞRULANMAMIŞ: gerçek bir akımmış gibi anlatma ('herkes bunu yapıyor' deme), sadece ilham al.",
+                  "🔥 olanların kaynağı var, gerçekten yayılmış. 🔥 olmayanlar DOĞRULANMAMIŞ: gerçek bir akımmış gibi "
+                  "anlatma ('herkes bunu yapıyor' deme), sadece fikir ilhamı olarak kullan.",
                   ("Uygunsa bunlardan yararlan:" if ctx.get("istek") else
                    f"Kısa fikirlerden en az {k} tanesi bu maddelerden birine dayansın; her biri FARKLI bir maddeye, "
                    "önce 🔥 olanlar."),
@@ -402,41 +400,6 @@ def link_summary(key, link, models):
         return None
     lines = clean_lines(text, r"[OÖ]ZET\s*:?")[:4]
     return " ".join(lines) or None
-
-def google_trends(limit, uyarilar):
-    """Today's top Google searches in Turkey (public RSS, real data). Items are marked with 🔎."""
-    import xml.etree.ElementTree as ET
-    ns = {"ht": "https://trends.google.com/trending/rss"}
-    try:
-        req = urllib.request.Request("https://trends.google.com/trending/rss?geo=TR",
-                                     headers={"User-Agent": "Mozilla/5.0 (reels-fikir)"})
-        with urllib.request.urlopen(req, timeout=30) as r:
-            root = ET.fromstring(r.read())
-    except Exception as e:  # noqa: BLE001 - optional source
-        log(f"google trends error: {type(e).__name__}: {e}")
-        uyarilar.append("Google Trendler okunamadı")
-        return []
-
-    def traffic(s):
-        m = re.match(r"([\d.,]+)\s*([KMB]?)", s or "")
-        if not m:
-            return 0
-        return float(m.group(1).replace(",", "")) * {"": 1, "K": 1e3, "M": 1e6, "B": 1e9}[m.group(2)]
-
-    items = []
-    for it in root.iter("item"):
-        title = (it.findtext("title") or "").strip()
-        tr = it.findtext("ht:approx_traffic", default="", namespaces=ns).strip()
-        news = it.find("ht:news_item", ns)
-        haber = news.findtext("ht:news_item_title", default="", namespaces=ns).strip() if news is not None else ""
-        url = news.findtext("ht:news_item_url", default="", namespaces=ns).strip() if news is not None else ""
-        if title:
-            items.append((traffic(tr), f"🔎 {title} - Türkiye'de bugün Google'da {tr} arama"
-                          + (f" - haber: {haber}" if haber else "") + (f" ({url})" if url else "")))
-    items.sort(key=lambda x: -x[0])
-    log(f"google trends: {len(items)} items")
-    return [s for _, s in items[:limit]]
-
 
 def count_strong(gundem):
     return sum(1 for g in gundem or [] if g.startswith("🔥"))
@@ -605,9 +568,7 @@ def notify_daily(cfg, day, kisa, urun, uyarilar):
     lines = [f"{n}. {i['baslik']} ({i['urun']}, {i['sure']})" for n, i in enumerate(kisa, 1)]
     lines += [f"🎥 Ürün videosu: {i['baslik']}" for i in urun]
     if day.get("gundem"):
-        n_google = sum(1 for g in day["gundem"] if g.startswith("🔎"))
-        lines.append(f"📈 Gündem: {count_strong(day['gundem'])} güçlü akım"
-                     + (f", Google'da çok aranan {n_google} konu" if n_google else ""))
+        lines.append(f"📈 Gündemde {count_strong(day['gundem'])} güçlü akım bulundu")
     if day.get("kaynak") == "yedek":
         lines.append("(Bugün yedek fikir bankasından)")
     lines += [f"⚠️ {u}" for u in uyarilar]
@@ -759,8 +720,6 @@ def run_daily(cfg, today, now, day, force):
         ctx["gundem"] = get_trends(groq_key, today, cfg.get("groq_modelleri", ["openai/gpt-oss-120b"]), uyarilar)
     else:
         log("no GROQ_API_KEY: skipping trends")
-    google = google_trends(int(cfg.get("google_trend_sayisi", 8)), uyarilar) if cfg.get("google_trendler", True) else []
-    ctx["gundem"] = ((ctx["gundem"] or []) + google) or None
     # Busy trend day: more ideas, most of them on different strong trends, plus a few from the bank.
     base = ctx["n_short"]
     strong = count_strong(ctx["gundem"])
@@ -860,9 +819,8 @@ def main():
     if "--gundem-testi" in sys.argv:  # manual check of the trend search only: no files, no push
         uy = []
         res = get_trends(os.environ.get("GROQ_API_KEY", ""), datetime.now(TR).date(),
-                         cfg.get("groq_modelleri", ["openai/gpt-oss-120b"]), uy) if os.environ.get("GROQ_API_KEY") else []
-        res = (res or []) + google_trends(int(cfg.get("google_trend_sayisi", 8)), uy)
-        print("\n".join(res), "\nUYARILAR:", uy)
+                         cfg.get("groq_modelleri", ["openai/gpt-oss-120b"]), uy)
+        print("\n".join(res or []), "\nUYARILAR:", uy)
         return
     site = read_json(DOCS_DATA / "site.json", {})
     hedef = {"kisa": int(cfg.get("aylik_hedef_kisa", 20)), "urun": int(cfg.get("aylik_hedef_urun", 5))}

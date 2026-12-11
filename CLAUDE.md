@@ -2,7 +2,7 @@
 
 Daily Instagram Reels idea generator for Taha and Sude (content for a camera/tech gift shop).
 GitHub Actions (`.github/workflows/calis.yml`, every 5 min) collects page votes from ntfy and, once a day after
-`bildirim_saati` (Turkey time) in `ayarlar.json`, asks Groq (gpt-oss + built-in browser_search) and Google Trends RSS (TR) for this week's
+`bildirim_saati` (Turkey time) in `ayarlar.json`, asks Groq (gpt-oss + built-in browser_search) for this week's
 trends, asks the Gemini free tier for ideas (Gemini free tier has no Search grounding), falls back to `data/bank.json`,
 writes `docs/data/gun/YYYY-MM-DD.json`, pushes an ntfy notification and deploys `docs/` to GitHub Pages.
 
