@@ -1,0 +1,15 @@
+# Manual check of the Groq trend search only (writes nothing, sends no notification).
+name: Gundem testi
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: python3 scripts/fikir_uret.py --gundem-testi

@@ -214,6 +214,7 @@ def build_prompt(ctx):
         "Taha ve eşi Sude, kamera/teknoloji hediye ürünleri satan bir mağaza için Reels çekiyor.",
         "Fikirler nokta atışı ve ÇEKİME HAZIR olmalı: telefonla, evde/şehirde, 5 dk - yarım günde çekilebilir.",
         "Instagram'dan görüntü, ses ya da metin birebir kopyalanmaz; fikir uyarlanır.",
+        "Düzgün Türkçe yaz: ç, ğ, ı, İ, ö, ş, ü harflerini mutlaka kullan (ör. 'şekerlerim', 'anı yaşa').",
         "",
         "## Referans sayfa analizi",
         analiz,
@@ -362,7 +363,7 @@ def groq_search(key, models, prompt):
     for model in [m for m in models for _ in range(3)]:
         body = {"model": model, "messages": [{"role": "user", "content": prompt}],
                 "tools": [{"type": "browser_search"}], "tool_choice": "required",
-                "reasoning_effort": "low", "max_completion_tokens": 4000}
+                "reasoning_effort": "low", "max_completion_tokens": 12000}
         req = urllib.request.Request("https://api.groq.com/openai/v1/chat/completions",
                                      data=json.dumps(body).encode("utf-8"),
                                      headers={"Content-Type": "application/json", "Authorization": f"Bearer {key}",
@@ -370,7 +371,12 @@ def groq_search(key, models, prompt):
         try:
             with urllib.request.urlopen(req, timeout=180) as r:
                 data = json.loads(r.read().decode("utf-8"))
-            return data["choices"][0]["message"].get("content") or "", None
+            choice = data["choices"][0]
+            content = choice["message"].get("content") or ""
+            log(f"groq {model}: finish={choice.get('finish_reason')} chars={len(content)} usage={data.get('usage', {}).get('completion_tokens')}")
+            if content.strip():
+                return content, None
+            err = None
         except urllib.error.HTTPError as e:
             log(f"groq {model} HTTP {e.code}: {e.read().decode('utf-8', 'replace')[:300]}")
             err = e.code
@@ -806,6 +812,12 @@ def run_requests(cfg, today, now, day):
 
 def main():
     cfg = read_json(ROOT / "ayarlar.json", {})
+    if "--gundem-testi" in sys.argv:  # manual check of the trend search only: no files, no push
+        uy = []
+        res = get_trends(os.environ.get("GROQ_API_KEY", ""), datetime.now(TR).date(),
+                         cfg.get("groq_modelleri", ["openai/gpt-oss-120b"]), uy)
+        print("\n".join(res or []), "\nUYARILAR:", uy)
+        return
     site = read_json(DOCS_DATA / "site.json", {})
     hedef = {"kisa": int(cfg.get("aylik_hedef_kisa", 20)), "urun": int(cfg.get("aylik_hedef_urun", 5))}
     if site and site.get("hedef") != hedef:
