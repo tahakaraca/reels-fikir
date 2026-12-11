@@ -1,115 +1,126 @@
 {
  "tarih": "2026-12-11",
- "uretildi": "2026-12-11T19:25+03:00",
+ "uretildi": "2026-12-11T19:28+03:00",
  "kaynak": "gemini",
  "model": "gemini-3.8-flash",
- "gundem": null,
- "uyarilar": [
-  "Groq gündem araması boş döndü"
+ "gundem": [
+  "Kızların GTA 6'sı viral video formatı",
+  "2026 Wrapped yıl özeti formatı",
+  "Güneş aynı nostalji karşılaştırması",
+  "Silk Road TikTok dansı",
+  "Midnight Vibes müzik trendi",
+  "Dizi Kara Kedi finali",
+  "Kar yağışı hava teması",
+  "Yeni akıllı kamera seti tanıtımı",
+  "Taşınabilir tripod ve selfie ışığı",
+  "Su geçirmez kamera çantası"
  ],
+ "uyarilar": [],
  "fikirler": [
   {
    "tur": "kisa",
    "baslik": "Telefonu bırak anı yaşa",
    "kalip": "Anı/duygu",
-   "urun": "Dijital kamera",
-   "kim": "Sude ve Taha",
-   "ilk_2_saniye": "Sude elinde pembe dijital kamerayı tutuyor, arkada Taha kafede kahvesini içerken gülüyor",
-   "ekran_yazisi": "telefonu bir kenara bırakıp anı yaşama vakti geldi 🤍",
+   "urun": "dijital kamera",
+   "kim": "ikisi",
+   "ilk_2_saniye": "Sude'nin elinde renkli dijital kamera, arkada Taha kafede kahve içerken gülüyor",
+   "ekran_yazisi": "telefonunu bir kenara bırak, anı yaşa 🎞️",
    "cekim": [
-    "Kafede Sude'nin elinde flaşlı dijital kamera kadrajda",
-    "Taha'ya doğru deklanşöre basmasıyla flaş patlar",
-    "Kameranın minik ekranında beliren nostaljik kareye yakın çekim"
+    "Sude'nin elinde renkli mini dijital kamera, arkada Taha kahvesini yudumlarken bulanık görünüyor",
+    "Kameranın flaşı patlıyor ve deklanşöre basılıyor",
+    "Kameranın minik ekranında Taha'nın retro filtreli doğal gülüşü beliriyor"
    ],
    "sure": "12 sn",
-   "ses": "nostaljik ve sıcak trend piyano sesi",
-   "aciklama": "Sürekli bildirimlere bakmaktan anı yaşamayı unutan o arkadaşına gönder ☕📸 Bazen en güzeli sadece anı biriktirmek. Profildeki bağlantıdan inceleyebilirsin.",
+   "ses": "duygusal lo-fi akustik melodi",
+   "aciklama": "Bazen telefon bildirimlerini kapatıp sadece anı biriktirmek gerekir 🤍 Bu anı birlikte yaşamak istediğin kişiye gönder 📸",
    "zorluk": 1,
    "referans": 2,
-   "id": "2026-12-11-21",
+   "id": "2026-12-11-26",
    "referans_url": "https://www.instagram.com/reel/DRfOorHDJJn/"
   },
   {
    "tur": "kisa",
-   "baslik": "90'lar çocuğu sevgiline hediye",
-   "kalip": "Nostalji / 2000'ler",
-   "urun": "Retro el konsolu",
-   "kim": "Sude ve Taha",
-   "ilk_2_saniye": "Sude hediye kutusunu açıyor, içinden minik retro el konsolu çıkıyor",
-   "ekran_yazisi": "erkek arkadaşına alınabilecek en nostaljik hediye 🕹️",
+   "baslik": "Nostaljik yılbaşı hediyesi",
+   "kalip": "Hediye sorusu",
+   "urun": "retro el konsolu",
+   "kim": "ikisi",
+   "ilk_2_saniye": "Yılbaşı ağacı yanında Taha paketi açıyor, içinden cebe sığan retro konsol çıkıyor",
+   "ekran_yazisi": "yılbaşında ona ne alsam derdine en tatlı son 🎮🎄",
    "cekim": [
-    "Hediye kutusundan konsolun çıkarılışı",
-    "Ekranda klasik piksel oyunun açılış müziğiyle canlanışı",
-    "Taha'nın konsolu eline alıp çocuk gibi heyecanla oyuna dalması"
+    "Yılbaşı süsleri ışığında hediye kutusundan çıkan eski oyunlar yüklü mini retro konsol",
+    "Taha'nın konsolu açıp çocukluğunun oyununu görünce verdiği samimi tepki",
+    "Konsolun montun cebine rahatça sığdığını gösteren detay çekim"
    ],
-   "sure": "11 sn",
-   "ses": "eğlenceli nostaljik 8-bit / lofi trend ses",
-   "aciklama": "'Bana ne hediye alsan sevinirim' sorusunun cevabı belli oldu 👾 Çocukluğuna dönmek isteyen o kişiyi yoruma etiketle! Sipariş için profilimizdeki linke tıkla.",
+   "sure": "10 sn",
+   "ses": "tatlı nostaljik 8-bit ritim",
+   "aciklama": "Çocukluğuna dönmek isteyen birine verilebilecek en tatlı yılbaşı hediyesi 🥹 Kaydet, hediye fikri arayan sevgiline gönder 🎁",
    "zorluk": 1,
    "referans": 3,
-   "id": "2026-12-11-22",
+   "id": "2026-12-11-27",
    "referans_url": "https://www.instagram.com/reel/DRuv7ZKjEjV/"
   },
   {
    "tur": "kisa",
-   "baslik": "Gün batımında aşık olunacak kamera",
-   "kalip": "Trend etiketi",
+   "baslik": "Kameraya âşık olunur mu",
+   "kalip": "Sahiplenme POV'u",
    "urun": "5K kamera",
-   "kim": "Taha ve Sude",
-   "ilk_2_saniye": "İstanbul sahilinde gün batımı kızıllığı, Sude'nin elindeki 5K kameranın ekranında batan güneş parlıyor",
-   "ekran_yazisi": "bir kameraya âşık olunur mu demeyin 🌅✨",
+   "kim": "ikisi",
+   "ilk_2_saniye": "Boğazda gün batımı, Sude'nin elinde 5K kamera ve altın sarısı deniz yansıması",
+   "ekran_yazisi": "bir kameraya âşık olunur mu demeyin 🌅",
    "cekim": [
-    "Sahilde gün batımında eldeki 5K kameranın ekranına odaklanma",
-    "Sude kamerayla etrafı ve Taha'yı çekerken rüzgârda saçları uçuşur",
-    "Kameranın ekranındaki net gün batımı tonlarının yakın çekimi"
+    "Gün batımında elde tutulan 5K kamera, arkada hafif flu sahil manzarası",
+    "Kameranın ekranından gün batımının 5K çözünürlükteki kristal netliğinin gösterilmesi",
+    "Taha ve Sude'nin kameranın önünde gün batımına karşı gülümseyerek poz vermesi"
    ],
-   "sure": "16 sn",
-   "ses": "sakin, rüya gibi estetik trend indie melodi",
-   "aciklama": "Bütün gün batımlarını birlikte kaydetmek istediğin o kişiye gönder 🌅🤍 5K kameramız sınırlı stokla profildeki bağlantıda.",
+   "sure": "14 sn",
+   "ses": "trend sinematik gün batımı melodisi",
+   "aciklama": "Bazı manzaralar sadece en net haliyle hatırlanmayı hak eder 🥹 Birlikte gün batımı izlemek istediğin o kişiye yolla ✨",
    "zorluk": 2,
    "referans": 4,
-   "id": "2026-12-11-23",
+   "id": "2026-12-11-28",
    "referans_url": "https://www.instagram.com/reel/DZTFKdZo_1z/"
   },
   {
    "tur": "kisa",
-   "baslik": "Poz veremeyen sevgili kurtarıcısı",
-   "kalip": "Kişilik tipi / relatable",
+   "baslik": "2026 Wrapped arka kamera selfie",
+   "kalip": "Trend etiketi",
    "urun": "MagSafe arka ekran",
    "kim": "ikisi",
-   "ilk_2_saniye": "Sude Taha'ya 'güzel çekemedin ki' diye söylenirken Taha cebinden mıknatıslı ekranı çıkarır",
-   "ekran_yazisi": "'ben kendimi görmeden poz veremem' diyen o sevgiliye çözüm 📱✨",
+   "ilk_2_saniye": "Sude telefonun arkasına mıknatısla arka ekranı takıyor, arkadan Taha kadraja giriyor",
+   "ekran_yazisi": "2026 wrapped: bütün yıl arka kamerayla çekilen vloglar 📱✨",
    "cekim": [
-    "Taha MagSafe arka ekranı telefonun arkasına 'tık' sesiyle takar",
-    "Sude arka kameranın görüntüsünü arka ekranda görüp anında poz vermeye başlar",
-    "İkisi birlikte kameraya bakıp gülümser"
+    "Telefonun arkasına mıknatısla şak diye oturan MagSafe arka ekranın yakın planı",
+    "Sude arka kamerayla kendini ve Taha'yı ekranda net şekilde görerek vlog çekerken",
+    "İkilinin ekrana bakıp güldüğü eğlenceli ve pratik selfie anı"
    ],
-   "sure": "9 sn",
-   "ses": "eğlenceli popüler diyalog / ritmik trend ses",
-   "aciklama": "Fotoğraf çekerken yaşanan kavgaları tek tıkla bitiren o teknoloji 🤭 Kendini görmeden asla poz veremeyen sevgiline gönder! Profildeki linkten kap.",
+   "sure": "8 sn",
+   "ses": "trend hızlı geçişli wrapped beat'i",
+   "aciklama": "2026 Wrapped özetimiz: telefonun arka kamerasıyla kendimizi görerek çektiğimiz en net anlar 🤭 Yıl boyu her anınızı çeken o arkadaşına gönder 🤍",
    "zorluk": 1,
+   "gundem_no": 2,
    "referans": null,
-   "id": "2026-12-11-24"
+   "id": "2026-12-11-29"
   },
   {
    "tur": "kisa",
-   "baslik": "Yılbaşı ağacı altındaki sürpriz",
-   "kalip": "Hediye sorusu",
-   "urun": "Aksiyon kamerası",
+   "baslik": "Kızların GTA 6 versiyonu",
+   "kalip": "Mizah / ürünü konuşturmak",
+   "urun": "dijital kamera",
    "kim": "ikisi",
-   "ilk_2_saniye": "Işıkları yanan yılbaşı ağacının altındaki hediye paketi açılıyor, içinden aksiyon kamerası çıkıyor",
-   "ekran_yazisi": "yeni yılda beraber maceraya koşacağın kişiye yılbaşı hediyesi 🎄🎁",
+   "ilk_2_saniye": "Taha oyun oynarken Sude elinde minik renkli dijital kamerayla önüne geçiyor",
+   "ekran_yazisi": "erkeklerin gta 6'sı varsa kızların da bu kamerası var 🎀",
    "cekim": [
-    "Yılbaşı ağacı süsleri önünde hediye kutusunun açılması",
-    "Kameranın kask ve bisiklet aparatlarıyla birlikte kutudan çıkışı",
-    "Taha ve Sude'nin kamerayı açıp ilk yeni yıl dileğini kaydetmesi"
+    "Taha ekrana odaklanmışken Sude'nin elindeki renkli kasalı dijital kamerayı gururla göstermesi",
+    "Kameranın flaşını patlatıp cebe atılacak kadar küçük boyutunu sergilemesi",
+    "Taha'nın kamerayı eline alıp retro görüntüyü görünce şaşırıp beğenmesi"
    ],
-   "sure": "10 sn",
-   "ses": "tatlı yeni yıl / yılbaşı trend müziği",
-   "aciklama": "2027'de tüm maceralarımızı birlikte kaydedelim dediğin o kişiye gönder 🎄✨ Yılbaşı gelmeden tükenen sürpriz hediyeler profildeki bağlantıda!",
+   "sure": "9 sn",
+   "ses": "trend komik diyalog ses efekti",
+   "aciklama": "Herkesin kendi tutkusu var diyelim 🤭 Flaşlı retro kareleri seven o kız arkadaşına hemen gönder 👇",
    "zorluk": 1,
+   "gundem_no": 1,
    "referans": null,
-   "id": "2026-12-11-25"
+   "id": "2026-12-11-30"
   },
   {
    "tur": "kisa",
@@ -134,5 +145,5 @@
   }
  ],
  "yogun": false,
- "son_no": 25
+ "son_no": 30
 }
