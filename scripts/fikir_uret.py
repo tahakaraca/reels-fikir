@@ -131,6 +131,7 @@ IDEA_SCHEMA = {
         "tur": {"type": "STRING", "enum": ["kisa", "urun"]},
         "baslik": {"type": "STRING"}, "kalip": {"type": "STRING"},
         "referans": {"type": "INTEGER", "nullable": True},
+        "gundem_no": {"type": "INTEGER", "nullable": True},
         "urun": {"type": "STRING"}, "kim": {"type": "STRING"},
         "ilk_2_saniye": {"type": "STRING"}, "ekran_yazisi": {"type": "STRING"},
         "cekim": {"type": "ARRAY", "items": {"type": "STRING"}},
@@ -228,10 +229,13 @@ def build_prompt(ctx):
         lines.append("Yaklaşan özel günler (en az bir fikir buna uygun olsun): " +
                      "; ".join(f"{d.isoformat()} {n}" for d, n in ctx["special"]))
     if ctx.get("gundem"):
-        lines += ["", "## Bu haftanın Türkiye gündemi ve akımları (web aramasından)",
+        k = ctx.get("gundem_min", 2)
+        lines += ["", "## Bu haftanın Türkiye gündemi ve akımları (web aramasından; 🔥 = bu hafta gerçekten viral)",
                   ("Uygunsa bunlardan yararlan:" if ctx.get("istek") else
-                   "Kısa fikirlerden en az 2 tanesi bunlardan birine dayansın (uygun olanları seç, zorlama):")]
-        lines += [f"- {g}" for g in ctx["gundem"]]
+                   f"Kısa fikirlerden en az {k} tanesi bu maddelerden birine dayansın; her biri FARKLI bir maddeye, "
+                   "önce 🔥 olanlar."),
+                  "Bir maddeye dayanan fikirde 'gundem_no' alanına o maddenin numarasını yaz; dayanmayanlarda null."]
+        lines += [f"{n}. {g}" for n, g in enumerate(ctx["gundem"], 1)]
     if ctx["liked"]:
         lines += ["", "## Beğenilen/çekilen fikirler (bu tarzdan daha çok üret, ama aynısını tekrarlama)"]
         lines += [f"- {i['baslik']} | {i['kalip']} | {i['urun']}" for i in ctx["liked"][-25:]]
@@ -388,6 +392,10 @@ def link_summary(key, link, models):
     lines = clean_lines(text, r"[OÖ]ZET\s*:?")[:4]
     return " ".join(lines) or None
 
+def count_strong(gundem):
+    return sum(1 for g in gundem or [] if g.startswith("🔥"))
+
+
 def get_trends(key, today, models, uyarilar):
     """Asks a Groq model with built-in browser search for this week's Turkish Reels/TikTok trends."""
     prompt = (
@@ -395,13 +403,24 @@ def get_trends(key, today, models, uyarilar):
         "trend sesler/şarkılar, video formatları ve herkesin konuştuğu gündem konuları (dizi, maç, olay, hava, özel gün). "
         "Hediye, kamera, teknoloji, çiftler, nostalji ve oyunla ilgili olanlara öncelik ver. "
         "Bulamadığın şeyi uydurma; emin olmadığın tarihli bilgiyi yazma. "
-        "En sonda 'GUNDEM:' yazan bir satır koy ve altına en fazla 8 madde yaz, her madde tek satır: "
-        "akım/konu - kısaca ne olduğu - bir kamera/teknoloji hediye mağazasının Reels'ine nasıl uyarlanır."
+        "En sonda 'GUNDEM:' yazan bir satır koy ve altına en fazla 10 madde yaz, her madde tek satır ve şu biçimde: "
+        "'GUCLU | akım/konu - kısaca ne olduğu - bir kamera/teknoloji hediye mağazasının Reels'ine nasıl uyarlanır' "
+        "ya da aynı biçimde 'ZAYIF | ...'. GUCLU sadece şu durumda: bu hafta Türkiye'de gerçekten çok yayılmış/viral olduğuna "
+        "dair kaynak bulduysan VE kamera, konsol, mikrofon gibi ürünlere doğal şekilde uyarlanabiliyorsa. "
+        "Emin değilsen ZAYIF yaz. Önce GUCLU olanları yaz."
     )
     text, err = groq_search(key, models, prompt)
-    lines = clean_lines(text, r"G[UÜ]NDEM\s*:?")[:8] if text else []
+    lines = []
+    for ln in (clean_lines(text, r"G[UÜ]NDEM\s*:?") if text else []):
+        m = re.match(r"(?i)^(g[uü][cç]l[uü]|zay[ıi]f)\s*[|:–-]?\s*(.+)", ln)
+        if m:
+            strong = m.group(1).lower().startswith("g")
+            lines.append(("🔥 " if strong else "") + m.group(2).strip(" |-–"))
+        else:
+            lines.append(ln)
+    lines = sorted(lines, key=lambda s: not s.startswith("🔥"))[:10]
     if lines:
-        log(f"trends ok ({len(lines)} items)")
+        log(f"trends ok ({len(lines)} items, {count_strong(lines)} strong)")
         return lines
     uyarilar.append({401: "Groq anahtarı geçersiz (yenisini al, GitHub'a ekle)",
                      429: "Groq günlük ücretsiz kotası doldu",
@@ -531,11 +550,12 @@ def push(cfg, title, lines, date_str, warn=False):
 
 
 def notify_daily(cfg, day, kisa, urun, uyarilar):
-    title = f"🎬 Bugünün {len(kisa)} Reels fikri" + (" + ürün videosu" if urun else "")
+    title = (f"🔥 Gündem yoğun: bugün {len(kisa)} Reels fikri" if day.get("yogun") else
+             f"🎬 Bugünün {len(kisa)} Reels fikri") + (" + ürün videosu" if urun else "")
     lines = [f"{n}. {i['baslik']} ({i['urun']}, {i['sure']})" for n, i in enumerate(kisa, 1)]
     lines += [f"🎥 Ürün videosu: {i['baslik']}" for i in urun]
     if day.get("gundem"):
-        lines.append("📈 Gündem araması yapıldı")
+        lines.append(f"📈 Gündemde {count_strong(day['gundem'])} güçlü akım bulundu")
     if day.get("kaynak") == "yedek":
         lines.append("(Bugün yedek fikir bankasından)")
     lines += [f"⚠️ {u}" for u in uyarilar]
@@ -609,6 +629,10 @@ def generate(ctx, uyarilar):
             if not idea:
                 log(f"rejected (schema): {str(raw)[:80]}")
                 continue
+            g = idea.get("gundem_no")
+            idea["gundem_no"] = g if isinstance(g, int) and 1 <= g <= len(ctx.get("gundem") or []) else None
+            if idea["gundem_no"] is None:
+                idea.pop("gundem_no")
             if any(similar(idea["baslik"], t) for t in avoid) or any(
                     similar(idea["ekran_yazisi"], d["ekran_yazisi"]) for d in ctx["disliked"]):
                 log(f"rejected (repeat): {idea['baslik']}")
@@ -683,10 +707,30 @@ def run_daily(cfg, today, now, day, force):
         ctx["gundem"] = get_trends(groq_key, today, cfg.get("groq_modelleri", ["openai/gpt-oss-120b"]), uyarilar)
     else:
         log("no GROQ_API_KEY: skipping trends")
+    # Busy trend day: more ideas, most of them on different strong trends, plus a few from the bank.
+    base = ctx["n_short"]
+    strong = count_strong(ctx["gundem"])
+    yogun = strong >= int(cfg.get("yogun_gun_esik", 5))
+    bankadan = 0
+    if yogun:
+        toplam = int(cfg.get("yogun_gun_fikir_sayisi", 10))
+        bankadan = min(int(cfg.get("yogun_gun_bankadan", 2)), toplam - 1)
+        ctx["n_short"] = toplam - bankadan
+        ctx["ref_targets"] = ctx["ref_targets"][: int(cfg.get("yogun_gun_referans", 1))]
+        ctx["gundem_min"] = max(2, min(strong, ctx["n_short"] - len(ctx["ref_targets"])))
+        log(f"busy trend day: {strong} strong trends -> {toplam} ideas")
     kisa, urun, model, from_bank = generate(ctx, uyarilar)
+    if yogun and not model:
+        kisa = kisa[:base]  # no AI today: a normal-size day from the bank
+        yogun = False
+    elif yogun and bankadan:
+        extra = pick_from_bank(ctx["bank"], bankadan, "kisa", ctx, kisa)
+        for i in extra:
+            i["bankadan"] = True
+        kisa += extra
     kaynak = "gemini" if model and from_bank == 0 else ("karisik" if model else "yedek")
     day.update({"uretildi": now.isoformat(timespec="minutes"), "kaynak": kaynak, "model": model,
-                "gundem": ctx["gundem"], "uyarilar": uyarilar})
+                "gundem": ctx["gundem"], "uyarilar": uyarilar, "yogun": yogun})
     day["fikirler"] = finish_ideas(kisa + urun, day, ctx) + keep
     save_day(day)
     log(f"daily: {len(kisa)} short + {len(urun)} product, source={kaynak}")
@@ -732,6 +776,8 @@ def run_requests(cfg, today, now, day):
         for idea in new:
             idea["istek"] = req["rid"]
             idea["istek_metni"] = req.get("metin") or "Yeni fikir isteği"
+            if req.get("gundem_no"):
+                idea["gundem_no"] = req["gundem_no"]
             if req.get("link"):
                 idea["kaynak_url"] = req["link"]
         day["fikirler"] += new

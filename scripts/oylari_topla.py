@@ -36,6 +36,7 @@ def add_request(msg, ev):
     state["bekleyen"].append({
         "rid": rid, "metin": str(msg.get("metin") or "").strip()[:1000], "link": link or None, "n": n,
         "tur": "urun" if msg.get("tur") == "urun" else "kisa",
+        "gundem_no": msg["gundem_no"] if isinstance(msg.get("gundem_no"), int) and 1 <= msg["gundem_no"] <= 20 else None,
         "t": datetime.fromtimestamp(ev.get("time", 0), timezone.utc).isoformat(timespec="seconds"),
     })
     path.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")

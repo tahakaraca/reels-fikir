@@ -9,6 +9,10 @@
   "ilk_etap_gunluk_referans": 3,
   "tekrar_kontrol_gun": 60,
   "gunluk_istek_limiti": 6,
+  "yogun_gun_esik": 5,
+  "yogun_gun_fikir_sayisi": 10,
+  "yogun_gun_bankadan": 2,
+  "yogun_gun_referans": 1,
   "gemini_modelleri": ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.1-flash-lite"],
   "groq_modelleri": ["openai/gpt-oss-120b", "openai/gpt-oss-20b"],
   "ozel_gunler": [

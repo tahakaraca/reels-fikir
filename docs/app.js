@@ -58,7 +58,8 @@ async function act(id, a) {
   }
   saveLocal();
   render();
-  try { await send(msg); toast("Kaydedildi ✓"); }
+  const label = msg.a === "dislike" ? "Elendi: \"Elenen\" sekmesine taşındı" : msg.a === "clear" && cur.oy === "dislike" ? "Geri alındı ✓" : "Kaydedildi ✓";
+  try { await send(msg); toast(label); }
   catch { setPending([...pending(), msg]); toast("İnternet yok, sonra gönderilecek"); }
 }
 
@@ -84,10 +85,12 @@ function card(i) {
   const v = eff(i.id);
   const urun = i.tur === "urun";
   const list = (arr) => (arr || []).map((x) => `<li>${esc(x)}</li>`).join("");
-  return `<article class="kart ${v.oy === "dislike" ? "elendi" : ""}">
+  return `<article class="kart" id="k-${esc(i.id)}">
     <h2>${urun ? "🎥 " : ""}${esc(i.baslik)}</h2>
     <div class="etiketler">
       ${urun ? `<span class="etiket urun">Ürün videosu</span>` : ""}
+      ${i.gundem_no || /gündem/i.test(i.kalip || "") ? `<span class="etiket gundem-etiket">📈 gündemden${i.gundem_no ? " #" + i.gundem_no : ""}</span>` : ""}
+      ${i.bankadan ? `<span class="etiket">📚 hazır fikir</span>` : ""}
       <span class="etiket">📦 ${esc(i.urun)}</span><span class="etiket">👤 ${esc(i.kim)}</span>
       <span class="etiket">⏱ ${esc(i.sure)}</span><span class="etiket">${"⭐".repeat(i.zorluk || 1)} zorluk</span>
       <span class="etiket">🧩 ${esc(i.kalip)}</span>
@@ -133,21 +136,55 @@ function requestBox() {
   </details>`;
 }
 
+async function postRequest(fields) {
+  const rid = Math.random().toString(36).slice(2, 12).padEnd(8, "0");
+  try {
+    await send({ a: "istek", rid, ...fields });
+    localStorage.setItem("isteklerim", JSON.stringify(
+      [...myRequests(), { rid, metin: fields.metin, gundem_no: fields.gundem_no, gun: S.days[0], t: Date.now() }].slice(-20)));
+    toast("İsteğin alındı ✓ Bildirim gelecek");
+    return true;
+  } catch { toast("Gönderilemedi, internetini kontrol et"); return false; }
+}
+
 async function sendRequest() {
   const metin = $("#istek-metin").value.trim();
   const link = $("#istek-link").value.trim();
   if (link && !/^https?:\/\/\S+$/.test(link)) { toast("Bağlantı https:// ile başlamalı"); return; }
-  const rid = Math.random().toString(36).slice(2, 12).padEnd(8, "0");
-  const msg = { a: "istek", rid, metin, link, n: Number($("#istek-n").value), tur: $("#istek-tur").value };
-  try {
-    await send(msg);
-    localStorage.setItem("isteklerim", JSON.stringify([...myRequests(), { rid, metin, t: Date.now() }].slice(-20)));
+  if (await postRequest({ metin, link, n: Number($("#istek-n").value), tur: $("#istek-tur").value })) {
     $("#istek-metin").value = ""; $("#istek-link").value = "";
     history.replaceState(null, "", location.pathname);
-    toast("İsteğin alındı ✓ Bildirim gelecek");
     render();
-  } catch { toast("Gönderilemedi, internetini kontrol et"); }
+  }
 }
+
+// Trend list: each item links to the idea built on it, or offers to turn it into one.
+function gundemBox(d, data) {
+  const done = new Set((S.istekler.biten || []).map((r) => r.rid));
+  const items = data.gundem.map((g, n) => {
+    const no = n + 1;
+    const ideas = data.fikirler.filter((i) => i.gundem_no === no && visible(i));
+    const waiting = myRequests().some((r) => r.gun === d && r.gundem_no === no && !done.has(r.rid) && Date.now() - r.t < 3 * 3600e3);
+    let action = "";
+    if (ideas.length) action = ideas.map((i) => `<a class="gundem-link" href="#k-${esc(i.id)}">→ Fikir: ${esc(i.baslik)}</a>`).join("");
+    else if (waiting) action = `<span class="gundem-link">⏳ Fikre çevriliyor…</span>`;
+    else if (d === S.days[0]) action = `<button class="cevir" data-cevir="${no}">✨ Fikre çevir</button>`;
+    return `<li><span class="no">${no}.</span> ${esc(g)}${action ? `<div>${action}</div>` : ""}</li>`;
+  }).join("");
+  const used = data.gundem.filter((_, n) => data.fikirler.some((i) => i.gundem_no === n + 1)).length;
+  return `<details class="gundem" ${S.gundemOpen ? "open" : ""}><summary>📈 Bu haftanın gündemi (${data.gundem.length} akım, ${used} tanesi fikirde)</summary>
+    <p class="ipucu">🔥 = bu hafta gerçekten viral. Fikre dönüşmemiş bir akımı "✨ Fikre çevir" ile 1 çekime hazır fikre çevirebilirsin.</p>
+    <ul>${items}</ul></details>`;
+}
+
+async function convertTrend(no) {
+  const g = S.dayData[S.days[0]].gundem[no - 1];
+  S.gundemOpen = true;
+  if (await postRequest({ metin: `Gündemdeki şu akımı bizim ürünlerle çekime hazır bir Reels fikrine çevir: ${g}`, link: "", n: 1, tur: "kisa", gundem_no: no })) render();
+}
+
+// Eliminated ideas live only in the "Elenen" tab (shot ones stay visible in "Çekilen").
+const visible = (i) => eff(i.id).oy !== "dislike";
 
 function fmtDay(d) {
   return new Date(d + "T12:00:00").toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long" });
@@ -156,25 +193,37 @@ function fmtDay(d) {
 function render() {
   const tm = $("#istek-metin");  // keep what was typed across re-renders
   if (tm) { S.prefill = { text: tm.value, link: $("#istek-link").value }; S.formOpen = $(".istek").open; }
+  const gd = $(".gundem");
+  if (gd) S.gundemOpen = gd.open;
   renderCounter();
-  document.querySelectorAll("#sekmeler button").forEach((b) => b.classList.toggle("aktif", b.dataset.tab === S.tab));
+  const activeTab = S.tab === "detay" ? "elendi" : S.tab;
+  document.querySelectorAll("#sekmeler button").forEach((b) => b.classList.toggle("aktif", b.dataset.tab === activeTab));
   const main = $("#icerik");
   if (!S.days.length) { main.innerHTML = `<p class="bos">Henüz fikir yok. İlk fikirler bir sonraki sabah gelecek.</p>`; return; }
   if (S.tab === "bugun") {
     const d = S.openDay || S.days[0];
     const data = S.dayData[d];
     const uyari = (data?.uyarilar || []).map((u) => `<div class="uyari">⚠️ ${esc(u)}</div>`).join("");
-    const gundem = data?.gundem?.length
-      ? `<details class="gundem"><summary>📈 Bu haftanın gündemi (${data.gundem.length})</summary><ul>${data.gundem.map((g) => `<li>${esc(g)}</li>`).join("")}</ul></details>` : "";
-    const all = data?.fikirler || [];
+    const gundem = data?.gundem?.length ? gundemBox(d, data) : "";
+    const all = (data?.fikirler || []).filter(visible);
     const daily = all.filter((i) => !i.istek);
     const groups = {};
     for (const i of all.filter((i) => i.istek)) (groups[i.istek] ||= []).push(i);
     const extra = Object.values(groups).map((g) =>
       `<div class="istek-baslik">✨ İsteğinle gelenler: “${esc(g[0].istek_metni)}”</div>` + g.map(card).join("")).join("");
     main.innerHTML = (d === S.days[0] ? requestBox() : "") +
-      `<div class="gun-baslik">${fmtDay(d)}${data?.kaynak === "yedek" ? " · yedek fikir bankasından" : ""}</div>` + uyari + gundem +
-      (data ? daily.map(card).join("") + extra : `<p class="bos">Bu gün bulunamadı.</p>`);
+      `<div class="gun-baslik">${fmtDay(d)}${data?.yogun ? " · 🔥 gündem yoğun" : ""}${data?.kaynak === "yedek" ? " · yedek fikir bankasından" : ""}</div>` + uyari + gundem +
+      (data ? (daily.map(card).join("") || `<p class="bos">Bu günün fikirlerinin hepsi elendi. Yukarıdan yeni fikir isteyebilirsin.</p>`) + extra
+        : `<p class="bos">Bu gün bulunamadı.</p>`);
+  } else if (S.tab === "elendi") {
+    const items = allIdeas().filter((i) => !visible(i));
+    main.innerHTML = items.length
+      ? `<p class="ipucu">Elediğin fikirler. Ayrıntısını görmek için başlığa dokun; geri almak istersen açılan sayfada "↩ Geri al"a bas.</p><div class="gun-listesi">` +
+        items.map((i) => `<a href="#fikir/${esc(i.id)}"><b>${esc(i.baslik)}</b><span class="alt">${fmtDay(i._gun)} · ${esc(i.urun)}</span></a>`).join("") + `</div>`
+      : `<p class="bos">Elenen fikir yok.</p>`;
+  } else if (S.tab === "detay") {
+    const i = allIdeas().find((x) => x.id === S.detail);
+    main.innerHTML = `<button class="geri" data-geri>← Geri</button>` + (i ? card(i) : `<p class="bos">Fikir bulunamadı.</p>`);
   } else if (S.tab === "cekilecek") {
     const items = allIdeas().filter((i) => { const v = eff(i.id); return v.oy === "like" && !v.cekildi; });
     main.innerHTML = items.length ? items.map(card).join("") : `<p class="bos">Henüz 👍 verilen fikir yok.</p>`;
@@ -194,6 +243,15 @@ document.addEventListener("click", (e) => {
   const tab = e.target.closest("#sekmeler button");
   if (tab) { S.tab = tab.dataset.tab; if (S.tab === "bugun") S.openDay = null; history.replaceState(null, "", location.pathname); render(); window.scrollTo(0, 0); return; }
   if (e.target.closest("#istek-gonder")) { sendRequest(); return; }
+  const cv = e.target.closest("[data-cevir]");
+  if (cv) { convertTrend(Number(cv.dataset.cevir)); return; }
+  const gl = e.target.closest(".gundem-link[href]");
+  if (gl) { e.preventDefault(); document.getElementById(gl.getAttribute("href").slice(1))?.scrollIntoView({ behavior: "smooth" }); return; }
+  if (e.target.closest("[data-geri]")) {
+    if (history.length > 1 && S.cameFromList) history.back();
+    else { S.tab = "elendi"; history.replaceState(null, "", location.pathname); render(); }
+    return;
+  }
   const b = e.target.closest(".dugmeler button");
   if (b) { act(b.dataset.id, b.dataset.a); return; }
   const c = e.target.closest(".kopyala");
@@ -204,6 +262,8 @@ window.addEventListener("hashchange", openHash);
 function openHash() {
   const d = location.hash.slice(1);
   if (/^\d{4}-\d{2}-\d{2}$/.test(d) && S.days.includes(d)) { S.tab = "bugun"; S.openDay = d; render(); window.scrollTo(0, 0); }
+  else if (d.startsWith("fikir/")) { S.cameFromList = S.tab === "elendi"; S.tab = "detay"; S.detail = d.slice(6); render(); window.scrollTo(0, 0); }
+  else if (!d && S.tab === "detay") { S.tab = "elendi"; render(); }
 }
 
 async function init() {
