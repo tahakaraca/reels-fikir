@@ -16,6 +16,31 @@ ID_RX = re.compile(r"^\d{4}-\d{2}-\d{2}-\d{1,2}$")
 ACTIONS = {"like", "dislike", "clear", "shot", "unshot"}
 
 
+RID_RX = re.compile(r"^[a-z0-9]{6,20}$")
+
+
+def add_request(msg, ev):
+    """Queues a 'new ideas' request from the page for fikir_uret.py (docs/data/istekler.json)."""
+    rid = str(msg.get("rid", ""))
+    link = str(msg.get("link") or "").strip()[:500]
+    if not RID_RX.match(rid) or (link and not re.match(r"^https?://\S+$", link)):
+        return
+    path = DATA / "istekler.json"
+    state = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"bekleyen": [], "biten": []}
+    if any(r["rid"] == rid for r in state["bekleyen"] + state["biten"]):
+        return
+    try:
+        n = max(1, min(5, int(msg.get("n") or 3)))
+    except (TypeError, ValueError):
+        n = 3
+    state["bekleyen"].append({
+        "rid": rid, "metin": str(msg.get("metin") or "").strip()[:1000], "link": link or None, "n": n,
+        "tur": "urun" if msg.get("tur") == "urun" else "kisa",
+        "t": datetime.fromtimestamp(ev.get("time", 0), timezone.utc).isoformat(timespec="seconds"),
+    })
+    path.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
 def main():
     site = json.loads((DATA / "site.json").read_text(encoding="utf-8"))
     topic = site["oy_konusu"]
@@ -41,6 +66,9 @@ def main():
         except json.JSONDecodeError:
             continue
         iid, act = str(msg.get("id", "")), msg.get("a")
+        if act == "istek":
+            add_request(msg, ev)
+            continue
         if not ID_RX.match(iid) or act not in ACTIONS:
             continue
         t = datetime.fromtimestamp(ev.get("time", 0), timezone.utc).isoformat(timespec="seconds")

@@ -1,5 +1,6 @@
 // Reels idea page: shows daily ideas, records votes via ntfy (collected into data/oylar.json by the workflow).
-const S = { site: {}, days: [], dayData: {}, server: {}, local: {}, tab: "bugun", openDay: null, hedef: { kisa: 20, urun: 5 } };
+const S = { site: {}, days: [], dayData: {}, server: {}, local: {}, istekler: {}, prefill: null, formOpen: false,
+  tab: "bugun", openDay: null, hedef: { kisa: 20, urun: 5 } };
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -100,6 +101,7 @@ function card(i) {
       <div class="alan"><div class="ad">Ses</div>${esc(i.ses)}</div>
       <div class="alan"><div class="ad">Açıklama <button class="kopyala" data-copy="${esc(i.aciklama)}">kopyala</button></div>${esc(i.aciklama)}</div>
       ${i.referans_url ? `<a class="ref" href="${esc(i.referans_url)}" target="_blank" rel="noopener">▶ Referans video #${esc(i.referans)} (Instagram)</a>` : ""}
+      ${i.kaynak_url ? `<a class="ref" href="${esc(i.kaynak_url)}" target="_blank" rel="noopener">▶ Gönderdiğin video</a>` : ""}
     </div>
     <div class="dugmeler">
       <button class="like ${v.oy === "like" ? "secili" : ""}" data-id="${esc(i.id)}" data-a="like">👍 Çekelim</button>
@@ -109,11 +111,51 @@ function card(i) {
   </article>`;
 }
 
+// ---- "new ideas" requests: sent to the vote topic, picked up by the workflow (every ~5 min) ----
+function myRequests() { try { return JSON.parse(localStorage.getItem("isteklerim") || "[]"); } catch { return []; } }
+
+function requestBox() {
+  const done = new Set((S.istekler.biten || []).map((r) => r.rid));
+  const waiting = myRequests().filter((r) => !done.has(r.rid) && Date.now() - r.t < 3 * 3600e3);
+  const p = S.prefill || {};
+  return `<details class="istek" ${S.formOpen || p.link ? "open" : ""}>
+    <summary>✨ Yeni fikir iste</summary>
+    <p class="ipucu">Fikirleri beğenmediysen ya da gördüğün bir videoyu uyarlatmak istiyorsan buradan iste. 5–15 dakika içinde bildirim gelir.</p>
+    <textarea id="istek-metin" rows="3" placeholder="Ne istiyorsun? (boş bırakabilirsin)&#10;Ör: mikrofonla komik fikirler / bu videoyu bizim kameraya uyarla: videoda kız kamerayı çantadan çıkarıyor…">${esc(p.text || "")}</textarea>
+    <input id="istek-link" type="url" inputmode="url" placeholder="Video bağlantısı (isteğe bağlı)" value="${esc(p.link || "")}">
+    <div class="istek-satir">
+      <select id="istek-n"><option value="3">3 fikir</option><option value="1">1 fikir</option><option value="2">2 fikir</option><option value="5">5 fikir</option></select>
+      <select id="istek-tur"><option value="kisa">Kısa Reels</option><option value="urun">Ürün videosu</option></select>
+      <button id="istek-gonder">Gönder</button>
+    </div>
+    <p class="ipucu">Bağlantı verirsen videonun içini web'de aramayı dener; Instagram çoğu zaman izin vermez. Bu yüzden videoda ne olduğunu bir cümleyle yazarsan fikir çok daha isabetli olur.</p>
+    ${waiting.map((r) => `<div class="bekliyor">⏳ Hazırlanıyor: “${esc(r.metin || "yeni fikirler")}”</div>`).join("")}
+  </details>`;
+}
+
+async function sendRequest() {
+  const metin = $("#istek-metin").value.trim();
+  const link = $("#istek-link").value.trim();
+  if (link && !/^https?:\/\/\S+$/.test(link)) { toast("Bağlantı https:// ile başlamalı"); return; }
+  const rid = Math.random().toString(36).slice(2, 12).padEnd(8, "0");
+  const msg = { a: "istek", rid, metin, link, n: Number($("#istek-n").value), tur: $("#istek-tur").value };
+  try {
+    await send(msg);
+    localStorage.setItem("isteklerim", JSON.stringify([...myRequests(), { rid, metin, t: Date.now() }].slice(-20)));
+    $("#istek-metin").value = ""; $("#istek-link").value = "";
+    history.replaceState(null, "", location.pathname);
+    toast("İsteğin alındı ✓ Bildirim gelecek");
+    render();
+  } catch { toast("Gönderilemedi, internetini kontrol et"); }
+}
+
 function fmtDay(d) {
   return new Date(d + "T12:00:00").toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long" });
 }
 
 function render() {
+  const tm = $("#istek-metin");  // keep what was typed across re-renders
+  if (tm) { S.prefill = { text: tm.value, link: $("#istek-link").value }; S.formOpen = $(".istek").open; }
   renderCounter();
   document.querySelectorAll("#sekmeler button").forEach((b) => b.classList.toggle("aktif", b.dataset.tab === S.tab));
   const main = $("#icerik");
@@ -124,8 +166,15 @@ function render() {
     const uyari = (data?.uyarilar || []).map((u) => `<div class="uyari">⚠️ ${esc(u)}</div>`).join("");
     const gundem = data?.gundem?.length
       ? `<details class="gundem"><summary>📈 Bu haftanın gündemi (${data.gundem.length})</summary><ul>${data.gundem.map((g) => `<li>${esc(g)}</li>`).join("")}</ul></details>` : "";
-    main.innerHTML = `<div class="gun-baslik">${fmtDay(d)}${data?.kaynak === "yedek" ? " · yedek fikir bankasından" : ""}</div>` + uyari + gundem +
-      (data ? data.fikirler.map(card).join("") : `<p class="bos">Bu gün bulunamadı.</p>`);
+    const all = data?.fikirler || [];
+    const daily = all.filter((i) => !i.istek);
+    const groups = {};
+    for (const i of all.filter((i) => i.istek)) (groups[i.istek] ||= []).push(i);
+    const extra = Object.values(groups).map((g) =>
+      `<div class="istek-baslik">✨ İsteğinle gelenler: “${esc(g[0].istek_metni)}”</div>` + g.map(card).join("")).join("");
+    main.innerHTML = (d === S.days[0] ? requestBox() : "") +
+      `<div class="gun-baslik">${fmtDay(d)}${data?.kaynak === "yedek" ? " · yedek fikir bankasından" : ""}</div>` + uyari + gundem +
+      (data ? daily.map(card).join("") + extra : `<p class="bos">Bu gün bulunamadı.</p>`);
   } else if (S.tab === "cekilecek") {
     const items = allIdeas().filter((i) => { const v = eff(i.id); return v.oy === "like" && !v.cekildi; });
     main.innerHTML = items.length ? items.map(card).join("") : `<p class="bos">Henüz 👍 verilen fikir yok.</p>`;
@@ -144,6 +193,7 @@ function render() {
 document.addEventListener("click", (e) => {
   const tab = e.target.closest("#sekmeler button");
   if (tab) { S.tab = tab.dataset.tab; if (S.tab === "bugun") S.openDay = null; history.replaceState(null, "", location.pathname); render(); window.scrollTo(0, 0); return; }
+  if (e.target.closest("#istek-gonder")) { sendRequest(); return; }
   const b = e.target.closest(".dugmeler button");
   if (b) { act(b.dataset.id, b.dataset.a); return; }
   const c = e.target.closest(".kopyala");
@@ -161,6 +211,12 @@ async function init() {
   try {
     const [site, index, oylar] = await Promise.all([getJSON("data/site.json"), getJSON("data/index.json"), getJSON("data/oylar.json")]);
     S.site = site; S.server = oylar.oylar || {};
+    S.istekler = await getJSON("data/istekler.json").catch(() => ({}));
+    // Shared from another app (Android share sheet) or opened with ?link=...
+    const q = new URLSearchParams(location.search);
+    const shared = [q.get("link"), q.get("url"), q.get("text"), q.get("title")].filter(Boolean).join(" ");
+    const url = (shared.match(/https?:\/\/\S+/) || [])[0];
+    if (url) S.prefill = { link: url, text: shared.replace(url, "").trim() };
     if (site.hedef) S.hedef = site.hedef;
     S.days = (index.gunler || []).slice(0, 120);
     const loaded = await Promise.all(S.days.map((d) => getJSON(`data/gun/${d}.json`).catch(() => null)));

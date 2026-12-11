@@ -16,6 +16,11 @@ writes `docs/data/gun/YYYY-MM-DD.json`, pushes an ntfy notification and deploys 
 - The vote topic in `docs/data/site.json` is public by design (the page posts to it).
 - `TALIMAT.md` and `BASLA.md` contain personal details and are git-ignored; keep them out of the repo.
 
+## Requests from the page
+The page's "Yeni fikir iste" form posts `{"a":"istek", rid, metin, link, n, tur}` to the vote topic; `oylari_topla.py`
+queues it in `docs/data/istekler.json`; `fikir_uret.py` (`run_requests`) appends ideas marked `istek` to today's day file
+and pushes "İsteğin hazır". Idea ids are never reused (`son_no`), so old votes never land on new ideas.
+
 ## Layout
 - `urunler.txt`, `ayarlar.json`: user-editable product list and settings.
 - `scripts/fikir_uret.py`: generator (stdlib only). `scripts/oylari_topla.py`: vote collector.

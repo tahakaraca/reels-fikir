@@ -46,6 +46,15 @@ main { padding: 12px 12px 80px; max-width: 680px; margin: 0 auto; }
 .gundem { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin-bottom: 14px; }
 .gundem summary { font-weight: 600; cursor: pointer; }
 .gundem ul { margin: 8px 0 0; padding-left: 20px; font-size: 14px; }
+.istek { background: var(--card); border: 2px solid var(--accent); border-radius: 14px; padding: 12px 14px; margin: 4px 0 14px; }
+.istek summary { font-weight: 700; font-size: 17px; cursor: pointer; color: var(--accent); }
+.istek textarea, .istek input, .istek select { width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 10px; padding: 10px; margin: 6px 0; }
+.istek-satir { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+.istek-satir button { border: 0; background: var(--accent); color: #fff; font: inherit; font-weight: 600; border-radius: 10px; margin: 6px 0; }
+.ipucu { font-size: 13px; color: var(--muted); margin: 6px 0; }
+.bekliyor { font-size: 14px; margin-top: 6px; }
+.istek-baslik { font-weight: 600; margin: 18px 4px 10px; color: var(--accent); }
 .bos { color: var(--muted); text-align: center; margin: 40px 10px; }
 .gun-listesi a { display: block; padding: 12px 14px; background: var(--card); border: 1px solid var(--line);
   border-radius: 10px; margin-bottom: 8px; color: var(--ink); text-decoration: none; }

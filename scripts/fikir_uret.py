@@ -229,7 +229,8 @@ def build_prompt(ctx):
                      "; ".join(f"{d.isoformat()} {n}" for d, n in ctx["special"]))
     if ctx.get("gundem"):
         lines += ["", "## Bu haftanın Türkiye gündemi ve akımları (web aramasından)",
-                  "Kısa fikirlerden en az 2 tanesi bunlardan birine dayansın (uygun olanları seç, zorlama):"]
+                  ("Uygunsa bunlardan yararlan:" if ctx.get("istek") else
+                   "Kısa fikirlerden en az 2 tanesi bunlardan birine dayansın (uygun olanları seç, zorlama):")]
         lines += [f"- {g}" for g in ctx["gundem"]]
     if ctx["liked"]:
         lines += ["", "## Beğenilen/çekilen fikirler (bu tarzdan daha çok üret, ama aynısını tekrarlama)"]
@@ -240,18 +241,33 @@ def build_prompt(ctx):
     if ctx["recent_titles"]:
         lines += ["", "## Son günlerde gönderilen başlıklar (tekrar etme, benzerini de üretme)"]
         lines.append("; ".join(ctx["recent_titles"][-150:]))
+    istek = ctx.get("istek")
+    if istek:
+        lines += ["", "## Taha'nın özel isteği (EN ÖNCELİKLİ: fikirler buna göre olsun)"]
+        lines.append(istek.get("metin") or "Özel bir not yok: bugünkülerden tamamen farklı, taze fikirler ver.")
+        if istek.get("link"):
+            lines.append(f"Taha şu videoyu uyarlamak istiyor: {istek['link']}")
+            if istek.get("link_ozet"):
+                lines.append(f"Web aramasıyla bu video hakkında bulunanlar: {istek['link_ozet']}")
+            else:
+                lines.append("Bu videonun içeriğini göremiyorsun: Taha'nın açıklamasına dayan; açıklama yoksa "
+                             "platformdan ve bağlantıdan anlaşılanla genel bir uyarlama yap, uydurma ayrıntı ekleme.")
+            lines.append("Videonun görüntüsü/sesi/metni birebir kopyalanmaz; fikir bizim ürünlere ve Taha+Sude'ye uyarlanır.")
+        if ctx.get("bugun_basliklar"):
+            lines.append("Bugün zaten verilen fikirler (bunlara benzemesin): " + "; ".join(ctx["bugun_basliklar"]))
     lines += ["", "## İstenen"]
-    lines.append(f"{ctx['n_short']} adet tur=\"kisa\" fikir: 6-15 sn (anı videosu 30 sn'ye kadar), POV/duygu/şaka/"
-                 "paylaşım tetikleyen, izleyicinin kendini ya da birini etiketleyeceği bir an. "
-                 "Her fikir farklı kalıp ve mümkünse farklı ürün olsun. Taha+Sude çift dinamiğini kullan.")
+    if ctx["n_short"]:
+        lines.append(f"{ctx['n_short']} adet tur=\"kisa\" fikir: 6-15 sn (anı videosu 30 sn'ye kadar), POV/duygu/şaka/"
+                     "paylaşım tetikleyen, izleyicinin kendini ya da birini etiketleyeceği bir an. "
+                     "Her fikir farklı kalıp ve mümkünse farklı ürün olsun. Taha+Sude çift dinamiğini kullan.")
     if ctx["ref_targets"]:
         lines.append("Bu kısa fikirlerden ilk " + str(len(ctx["ref_targets"])) +
                      " tanesi şu en çok izlenen referans Reels'lerin uyarlaması olsun (her birine 'referans' alanına numarasını yaz):")
         lines += [f"  #{r['no']} ({r['izlenme']}): {r['aciklama']}" for r in ctx["ref_targets"]]
         lines.append("Diğer fikirlerde referans null olabilir.")
     if ctx["n_urun"]:
-        names = ", ".join(p["ad"] for p in ctx["urun_products"])
-        lines.append(f"Ayrıca {ctx['n_urun']} adet tur=\"urun\" ürün özellik videosu fikri, ürün(ler): {names}. "
+        names = ", ".join(p["ad"] for p in ctx["urun_products"]) or "isteğe en uygun ürün(ler)"
+        lines.append(f"{'Ayrıca ' if ctx['n_short'] else ''}{ctx['n_urun']} adet tur=\"urun\" ürün özellik videosu fikri, ürün(ler): {names}. "
                      "İlk 3 saniye çok ilgi çekici (ilk_2_saniye alanına yaz), ürünün 3-4 öne çıkan özelliği "
                      "('ozellikler' listesi, sadece verilen özelliklerden; az ise kutudan bakılacak özelliği tarif et), "
                      "'kapanis' cümlesi; konuşmalı, 30-60 sn.")
@@ -320,17 +336,24 @@ def ask_gemini(ctx, key, models, uyarilar):
 
 # ---------- trends (Groq browser search) ----------
 
-def get_trends(key, today, models, uyarilar):
-    """Asks a Groq model with built-in browser search for this week's Turkish Reels/TikTok trends."""
-    prompt = (
-        f"Bugün {today.isoformat()}. Web'de ara: bu hafta Türkiye'de Instagram Reels ve TikTok'ta viral olan akımlar, "
-        "trend sesler/şarkılar, video formatları ve herkesin konuştuğu gündem konuları (dizi, maç, olay, hava, özel gün). "
-        "Hediye, kamera, teknoloji, çiftler, nostalji ve oyunla ilgili olanlara öncelik ver. "
-        "Bulamadığın şeyi uydurma; emin olmadığın tarihli bilgiyi yazma. "
-        "En sonda 'GUNDEM:' yazan bir satır koy ve altına en fazla 8 madde yaz, her madde tek satır: "
-        "akım/konu - kısaca ne olduğu - bir kamera/teknoloji hediye mağazasının Reels'ine nasıl uyarlanır."
-    )
-    reason = None
+def clean_lines(text, marker):
+    """Keeps the list after the last marker line, without citation marks, bullets or markdown."""
+    text = re.sub(r"【[^】]*】", "", text or "")
+    parts = re.split(rf"(?im)^[#*\s]*{marker}[*\s]*$|{marker}", text)
+    if len(parts) > 1:
+        text = parts[-1]
+    out = []
+    for ln in text.splitlines():
+        ln = re.sub(r"\*\*|__|`", "", ln).strip(" *-•\t#")
+        ln = re.sub(r"^\d+[.)]\s*", "", ln).strip()
+        if ln and not re.fullmatch(marker, ln, re.I):
+            out.append(ln)
+    return out
+
+
+def groq_search(key, models, prompt):
+    """Returns (text, error_code) from the first Groq model that answers with browser search."""
+    err = None
     for model in models:
         body = {"model": model, "messages": [{"role": "user", "content": prompt}],
                 "tools": [{"type": "browser_search"}], "tool_choice": "required",
@@ -342,28 +365,48 @@ def get_trends(key, today, models, uyarilar):
         try:
             with urllib.request.urlopen(req, timeout=180) as r:
                 data = json.loads(r.read().decode("utf-8"))
-            text = data["choices"][0]["message"].get("content") or ""
-            text = re.sub(r"【[^】]*】", "", text)
-            if "GUNDEM:" in text:
-                text = text.rsplit("GUNDEM:", 1)[1]
-            lines = [ln.strip(" *-•\t") for ln in text.strip().splitlines() if ln.strip(" *-•\t")]
-            lines = [re.sub(r"^\d+[.)]\s*", "", ln) for ln in lines][:8]
-            if lines:
-                log(f"trends ok: {model} ({len(lines)} items)")
-                return lines
-            reason = "Groq gündem araması boş döndü"
+            return data["choices"][0]["message"].get("content") or "", None
         except urllib.error.HTTPError as e:
-            msg = e.read().decode("utf-8", "replace")[:300]
-            log(f"groq {model} HTTP {e.code}: {msg}")
+            log(f"groq {model} HTTP {e.code}: {e.read().decode('utf-8', 'replace')[:300]}")
+            err = e.code
             if e.code == 401:
-                uyarilar.append("Groq anahtarı geçersiz (yenisini al, GitHub'a ekle)")
-                return None
-            reason = ("Groq günlük ücretsiz kotası doldu" if e.code == 429 else
-                      f"Groq gündem araması hata verdi (kod {e.code})")
-        except Exception as e:  # noqa: BLE001 - trends are optional
+                break
+        except Exception as e:  # noqa: BLE001
             log(f"groq {model} error: {type(e).__name__}: {e}")
-            reason = "Groq'a ulaşılamadı"
-    uyarilar.append(reason or "Gündem araması yapılamadı")
+            err = "net"
+    return None, err
+
+
+def link_summary(key, link, models):
+    """Best effort: what web search can tell about a video link (Instagram usually blocks this)."""
+    prompt = (f"Şu videoyu web'de ara ve içeriğini anlat: {link} . Videoda ne oluyor, ekran yazısı/ses/format ne, "
+              "neden ilgi çekiyor? Bulamazsan uydurma, sadece 'BULUNAMADI' yaz. "
+              "En sonda 'OZET:' satırından sonra en fazla 4 madde yaz.")
+    text, _ = groq_search(key, models, prompt)
+    if not text or "BULUNAMADI" in text.upper():
+        return None
+    lines = clean_lines(text, r"[OÖ]ZET\s*:?")[:4]
+    return " ".join(lines) or None
+
+def get_trends(key, today, models, uyarilar):
+    """Asks a Groq model with built-in browser search for this week's Turkish Reels/TikTok trends."""
+    prompt = (
+        f"Bugün {today.isoformat()}. Web'de ara: bu hafta Türkiye'de Instagram Reels ve TikTok'ta viral olan akımlar, "
+        "trend sesler/şarkılar, video formatları ve herkesin konuştuğu gündem konuları (dizi, maç, olay, hava, özel gün). "
+        "Hediye, kamera, teknoloji, çiftler, nostalji ve oyunla ilgili olanlara öncelik ver. "
+        "Bulamadığın şeyi uydurma; emin olmadığın tarihli bilgiyi yazma. "
+        "En sonda 'GUNDEM:' yazan bir satır koy ve altına en fazla 8 madde yaz, her madde tek satır: "
+        "akım/konu - kısaca ne olduğu - bir kamera/teknoloji hediye mağazasının Reels'ine nasıl uyarlanır."
+    )
+    text, err = groq_search(key, models, prompt)
+    lines = clean_lines(text, r"G[UÜ]NDEM\s*:?")[:8] if text else []
+    if lines:
+        log(f"trends ok ({len(lines)} items)")
+        return lines
+    uyarilar.append({401: "Groq anahtarı geçersiz (yenisini al, GitHub'a ekle)",
+                     429: "Groq günlük ücretsiz kotası doldu",
+                     "net": "Groq'a ulaşılamadı",
+                     None: "Groq gündem araması boş döndü"}.get(err, f"Groq gündem araması hata verdi (kod {err})"))
     return None
 
 
@@ -465,9 +508,29 @@ def page_url(cfg):
     return ""
 
 
-def notify(topic, day, url):
-    kisa = [i for i in day["fikirler"] if i["tur"] == "kisa"]
-    urun = [i for i in day["fikirler"] if i["tur"] == "urun"]
+def push(cfg, title, lines, date_str, warn=False):
+    topic = os.environ.get("NTFY_TOPIC", "").strip()
+    if not topic or os.environ.get("DRY_RUN"):
+        log(f"(push skipped) {title}")
+        return
+    payload = {"topic": topic, "title": title, "message": "\n".join(lines),
+               "tags": ["warning"] if warn else ["clapper"]}
+    if warn:
+        payload["priority"] = 4
+    url = page_url(cfg)
+    if url:
+        payload["click"] = f"{url}#{date_str}"
+        payload["actions"] = [{"action": "view", "label": "Fikirleri aç", "url": payload["click"]}]
+    try:
+        req = urllib.request.Request("https://ntfy.sh/", data=json.dumps(payload).encode("utf-8"),
+                                     headers={"Content-Type": "application/json"}, method="POST")
+        with urllib.request.urlopen(req, timeout=30) as r:
+            log(f"ntfy: {r.status}")
+    except Exception as e:  # noqa: BLE001 - ideas are saved even if the push fails
+        log(f"ntfy failed: {e}")
+
+
+def notify_daily(cfg, day, kisa, urun, uyarilar):
     title = f"🎬 Bugünün {len(kisa)} Reels fikri" + (" + ürün videosu" if urun else "")
     lines = [f"{n}. {i['baslik']} ({i['urun']}, {i['sure']})" for n, i in enumerate(kisa, 1)]
     lines += [f"🎥 Ürün videosu: {i['baslik']}" for i in urun]
@@ -475,20 +538,219 @@ def notify(topic, day, url):
         lines.append("📈 Gündem araması yapıldı")
     if day.get("kaynak") == "yedek":
         lines.append("(Bugün yedek fikir bankasından)")
-    lines += [f"⚠️ {u}" for u in day.get("uyarilar", [])]
+    lines += [f"⚠️ {u}" for u in uyarilar]
     lines.append("Tam liste için dokun 👆")
-    payload = {"topic": topic, "title": title, "message": "\n".join(lines),
-               "tags": ["clapper", "warning"] if day.get("uyarilar") else ["clapper"]}
-    if day.get("uyarilar"):
-        payload["title"] = "⚠️ " + title + " (uyarı var)"
-        payload["priority"] = 4
-    if url:
-        payload["click"] = f"{url}#{day['tarih']}"
-        payload["actions"] = [{"action": "view", "label": "Fikirleri aç", "url": payload["click"]}]
-    req = urllib.request.Request("https://ntfy.sh/", data=json.dumps(payload).encode("utf-8"),
-                                 headers={"Content-Type": "application/json"}, method="POST")
-    with urllib.request.urlopen(req, timeout=30) as r:
-        log(f"ntfy: {r.status}")
+    if uyarilar:
+        title = "⚠️ " + title + " (uyarı var)"
+    push(cfg, title, lines, day["tarih"], warn=bool(uyarilar))
+
+
+# ---------- context and generation ----------
+
+def build_ctx(cfg, today, day_ideas):
+    products = load_products()
+    product_keys = set()
+    for p in products:
+        product_keys.update(urun_anahtarlari(p["ad"]))
+    bank = read_json(ROOT / "data" / "bank.json", [])
+    refs = read_json(ROOT / "data" / "referanslar.json", [])
+    history = [d for d in load_history() if d.get("tarih") != today.isoformat()]
+    votes = vote_state()
+    all_ideas = [i for d in history for i in d.get("fikirler", [])] + day_ideas
+    cutoff = (today - timedelta(days=cfg.get("tekrar_kontrol_gun", 60))).isoformat()
+    recent_titles = [i["baslik"] for d in history if d.get("tarih", "") >= cutoff for i in d.get("fikirler", [])]
+    recent_titles += [i["baslik"] for i in day_ideas]
+    liked, disliked = [], []
+    for i in all_ideas:
+        v = votes.get(i.get("id"), {})
+        if v.get("oy") == "dislike":
+            disliked.append(i)
+        elif v.get("oy") == "like" or v.get("cekildi"):
+            liked.append(i)
+    used_refs = {i["referans"] for i in all_ideas if i.get("referans")}
+    last_feat = {}
+    for d in history:
+        for i in d.get("fikirler", []):
+            if i["tur"] == "urun":
+                for k in urun_anahtarlari(i["urun"]) or [i["urun"].lower()]:
+                    last_feat[k] = d["tarih"]
+
+    def feat_key(p):
+        ks = urun_anahtarlari(p["ad"]) or [p["ad"].lower()]
+        return min(last_feat.get(k, "0000") for k in ks)
+
+    bank_examples = [i for i in bank if i.get("kaynak") in ("ornek", "referans")]
+    examples = [{k: v for k, v in i.items() if k not in ("id", "urun_anahtar", "kaynak", "referans_url", "ozel_gun")}
+                for i in random.sample(bank_examples, min(5, len(bank_examples)))]
+    return dict(cfg=cfg, today=today, products=products, product_keys=product_keys, examples=examples,
+                bank=bank, refs=refs, special=upcoming_special(today, cfg), liked=liked, disliked=disliked,
+                recent_titles=recent_titles, ref_targets=[], used_refs=used_refs, n_short=0, n_urun=0,
+                urun_products=[], products_by_feature=sorted(products, key=feat_key),
+                ilk_etap=cfg.get("ilk_etap_referans", True), gundem=None, istek=None,
+                used_bank={i.get("bank_id") for i in all_ideas if i.get("bank_id")},
+                disliked_bank={i.get("bank_id") for i in disliked if i.get("bank_id")})
+
+
+def generate(ctx, uyarilar):
+    """Returns (kisa, urun, model, from_bank) for ctx['n_short'] / ctx['n_urun']."""
+    cfg, n_short, n_urun = ctx["cfg"], ctx["n_short"], ctx["n_urun"]
+    kisa, urun, model = [], [], None
+    key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not key:
+        uyarilar.append("Gemini anahtarı yok: fikirler yedek bankadan")
+    else:
+        items, model = ask_gemini(ctx, key, cfg.get("gemini_modelleri", ["gemini-3.8-flash"]), uyarilar)
+        avoid = ctx["recent_titles"] + [i["baslik"] for i in ctx["disliked"]]
+        for raw in items or []:
+            tur = raw.get("tur") if isinstance(raw, dict) and raw.get("tur") in ("kisa", "urun") else "kisa"
+            if tur == "kisa" and not n_short and n_urun:
+                tur = "urun"
+            idea = validate(raw, tur)
+            if not idea:
+                log(f"rejected (schema): {str(raw)[:80]}")
+                continue
+            if any(similar(idea["baslik"], t) for t in avoid) or any(
+                    similar(idea["ekran_yazisi"], d["ekran_yazisi"]) for d in ctx["disliked"]):
+                log(f"rejected (repeat): {idea['baslik']}")
+                continue
+            target = kisa if tur == "kisa" else urun
+            if len(target) < (n_short if tur == "kisa" else n_urun):
+                target.append(idea)
+                avoid.append(idea["baslik"])
+    from_bank = 0
+    if len(kisa) < n_short:
+        extra = pick_from_bank(ctx["bank"], n_short - len(kisa), "kisa", ctx, kisa)
+        kisa += extra
+        from_bank += len(extra)
+    if len(urun) < n_urun:
+        extra = pick_from_bank(ctx["bank"], n_urun - len(urun), "urun", ctx, urun)
+        urun += extra
+        from_bank += len(extra)
+    if model and from_bank:
+        uyarilar.append(f"Gemini'nin {from_bank} fikri elendi, yerine yedek bankadan geldi")
+    return kisa, urun, model, from_bank
+
+
+def finish_ideas(ideas, day, ctx):
+    """Gives ideas fresh ids (never reused, so old votes never land on new ideas) and reference links."""
+    ref_by_no = {r["no"]: r for r in ctx["refs"]}
+    used = [int(i["id"].rsplit("-", 1)[1]) for i in day["fikirler"] if re.match(r".*-\d+$", i.get("id", ""))]
+    nxt = max(used + [day.get("son_no", 0)]) + 1
+    for idea in ideas:
+        idea["id"] = f"{day['tarih']}-{nxt}"
+        nxt += 1
+        if idea.get("referans") in ref_by_no:
+            idea["referans_url"] = ref_by_no[idea["referans"]]["url"]
+        else:
+            idea["referans"] = None
+            idea.pop("referans_url", None)
+    day["son_no"] = nxt - 1
+    return ideas
+
+
+def save_day(day):
+    write_json(DAY_DIR / f"{day['tarih']}.json", day)
+    index = read_json(DOCS_DATA / "index.json", {"gunler": []})
+    index["gunler"] = sorted(set(index["gunler"]) | {day["tarih"]}, reverse=True)
+    write_json(DOCS_DATA / "index.json", index)
+
+
+# ---------- daily run ----------
+
+def run_daily(cfg, today, now, day, force):
+    daily_done = any(not i.get("istek") for i in day["fikirler"])
+    hh, mm = (int(x) for x in cfg.get("bildirim_saati", "08:30").split(":"))
+    if not force:
+        if daily_done:
+            log("today's ideas already exist")
+            return
+        if not os.environ.get("TARIH") and (now.hour, now.minute) < (hh, mm):
+            log(f"not due yet ({now:%H:%M} < {hh:02d}:{mm:02d})")
+            return
+    keep = [i for i in day["fikirler"] if i.get("istek")]  # on force, request ideas stay
+    ctx = build_ctx(cfg, today, keep)
+    ctx["n_short"] = int(cfg.get("gunluk_kisa_fikir", 5))
+    if GUNLER[today.weekday()] == cfg.get("urun_videosu_gunu", "pazartesi").lower():
+        ctx["n_urun"] = int(cfg.get("urun_videosu_sayisi", 1))
+    ctx["urun_products"] = ctx["products_by_feature"][:ctx["n_urun"]]
+    if cfg.get("ilk_etap_referans", True):
+        ctx["ref_targets"] = [r for r in ctx["refs"] if r["no"] not in ctx["used_refs"]][
+            : cfg.get("ilk_etap_gunluk_referans", 3)]
+
+    uyarilar = []
+    groq_key = os.environ.get("GROQ_API_KEY", "").strip()
+    if groq_key:
+        ctx["gundem"] = get_trends(groq_key, today, cfg.get("groq_modelleri", ["openai/gpt-oss-120b"]), uyarilar)
+    else:
+        log("no GROQ_API_KEY: skipping trends")
+    kisa, urun, model, from_bank = generate(ctx, uyarilar)
+    kaynak = "gemini" if model and from_bank == 0 else ("karisik" if model else "yedek")
+    day.update({"uretildi": now.isoformat(timespec="minutes"), "kaynak": kaynak, "model": model,
+                "gundem": ctx["gundem"], "uyarilar": uyarilar})
+    day["fikirler"] = finish_ideas(kisa + urun, day, ctx) + keep
+    save_day(day)
+    log(f"daily: {len(kisa)} short + {len(urun)} product, source={kaynak}")
+    notify_daily(cfg, day, kisa, urun, uyarilar)
+
+
+# ---------- requests from the page ----------
+
+def run_requests(cfg, today, now, day):
+    path = DOCS_DATA / "istekler.json"
+    state = read_json(path, {"bekleyen": [], "biten": []})
+    if not state.get("bekleyen"):
+        return
+    limit = int(cfg.get("gunluk_istek_limiti", 6))
+    done_today = [r for r in state.get("biten", []) if r.get("tarih") == today.isoformat() and r.get("durum") == "tamam"]
+    groq_key = os.environ.get("GROQ_API_KEY", "").strip()
+    groq_models = cfg.get("groq_modelleri", ["openai/gpt-oss-120b"])
+    for req in list(state["bekleyen"])[:3]:
+        state["bekleyen"].remove(req)
+        req["tarih"] = today.isoformat()
+        if len(done_today) >= limit:
+            req["durum"] = "limit"
+            state["biten"].append(req)
+            push(cfg, "⚠️ Günlük istek sınırı doldu",
+                 [f"Bugün {limit} istek hakkı kullanıldı. Yarın yeniden isteyebilirsin "
+                  "(sınır ayarlar.json'daki gunluk_istek_limiti)."], today.isoformat(), warn=True)
+            continue
+        ctx = build_ctx(cfg, today, day["fikirler"])
+        n = max(1, min(5, int(req.get("n") or 3)))
+        if req.get("tur") == "urun":
+            ctx["n_urun"] = n
+        else:
+            ctx["n_short"] = n
+        ctx["gundem"] = day.get("gundem")
+        ctx["bugun_basliklar"] = [i["baslik"] for i in day["fikirler"]]
+        if req.get("link") and groq_key:
+            req["link_ozet"] = link_summary(groq_key, req["link"], groq_models)
+            log(f"link summary: {'found' if req['link_ozet'] else 'not found'}")
+        ctx["istek"] = req
+        uyarilar = []
+        kisa, urun, model, _ = generate(ctx, uyarilar)
+        new = finish_ideas(kisa + urun, day, ctx)
+        for idea in new:
+            idea["istek"] = req["rid"]
+            idea["istek_metni"] = req.get("metin") or "Yeni fikir isteği"
+            if req.get("link"):
+                idea["kaynak_url"] = req["link"]
+        day["fikirler"] += new
+        req.update({"durum": "tamam", "ids": [i["id"] for i in new], "uyarilar": uyarilar,
+                    "bitti": now.isoformat(timespec="minutes")})
+        state["biten"].append(req)
+        done_today.append(req)
+        save_day(day)
+        log(f"request {req['rid']}: {len(new)} ideas, model={model}")
+        lines = [f"“{req['metin'][:80]}”"] if req.get("metin") else []
+        lines += [f"{n}. {i['baslik']} ({i['urun']}, {i['sure']})" for n, i in enumerate(new, 1)]
+        if req.get("link"):
+            lines.append("🔗 Video içeriği web'de bulundu" if req.get("link_ozet") else
+                         "🔗 Videonun içi görülemedi, açıklamana göre uyarlandı")
+        lines += [f"⚠️ {u}" for u in uyarilar]
+        title = f"✨ İsteğin hazır: {len(new)} yeni fikir"
+        push(cfg, ("⚠️ " + title) if uyarilar else title, lines, today.isoformat(), warn=bool(uyarilar))
+    state["biten"] = state["biten"][-200:]
+    write_json(path, state)
 
 
 # ---------- main ----------
@@ -503,147 +765,10 @@ def main():
     now = datetime.now(TR)
     today = date.fromisoformat(os.environ["TARIH"]) if os.environ.get("TARIH") else now.date()
     force = os.environ.get("ZORLA") in ("1", "true", "True")
-    out_path = DAY_DIR / f"{today.isoformat()}.json"
-    hh, mm = (int(x) for x in cfg.get("bildirim_saati", "08:30").split(":"))
-    if not force:
-        if out_path.exists():
-            log("today's ideas already exist")
-            return
-        if not os.environ.get("TARIH") and (now.hour, now.minute) < (hh, mm):
-            log(f"not due yet ({now:%H:%M} < {hh:02d}:{mm:02d})")
-            return
-
-    products = load_products()
-    product_keys = set()
-    for p in products:
-        product_keys.update(urun_anahtarlari(p["ad"]))
-    bank = read_json(ROOT / "data" / "bank.json", [])
-    refs = read_json(ROOT / "data" / "referanslar.json", [])
-    history = [d for d in load_history() if d.get("tarih") != today.isoformat()]
-    votes = vote_state()
-
-    all_ideas = [i for d in history for i in d.get("fikirler", [])]
-    cutoff = (today - timedelta(days=cfg.get("tekrar_kontrol_gun", 60))).isoformat()
-    recent_titles = [i["baslik"] for d in history if d.get("tarih", "") >= cutoff for i in d.get("fikirler", [])]
-    liked, disliked = [], []
-    for i in all_ideas:
-        v = votes.get(i.get("id"), {})
-        if v.get("oy") == "dislike":
-            disliked.append(i)
-        elif v.get("oy") == "like" or v.get("cekildi"):
-            liked.append(i)
-    used_refs = {i["referans"] for i in all_ideas if i.get("referans")}
-    ref_targets = []
-    if cfg.get("ilk_etap_referans", True):
-        ref_targets = [r for r in refs if r["no"] not in used_refs][: cfg.get("ilk_etap_gunluk_referans", 3)]
-
-    n_short = int(cfg.get("gunluk_kisa_fikir", 5))
-    is_urun_day = GUNLER[today.weekday()] == cfg.get("urun_videosu_gunu", "pazartesi").lower()
-    n_urun = int(cfg.get("urun_videosu_sayisi", 1)) if is_urun_day else 0
-    last_feat = {}
-    for d in history:
-        for i in d.get("fikirler", []):
-            if i["tur"] == "urun":
-                for k in urun_anahtarlari(i["urun"]) or [i["urun"].lower()]:
-                    last_feat[k] = d["tarih"]
-
-    def feat_key(p):
-        ks = urun_anahtarlari(p["ad"]) or [p["ad"].lower()]
-        return min(last_feat.get(k, "0000") for k in ks)
-    urun_products = sorted(products, key=feat_key)[:n_urun] if n_urun else []
-
-    bank_examples = [i for i in bank if i.get("kaynak") in ("ornek", "referans")]
-    examples = [{k: v for k, v in i.items() if k not in ("id", "urun_anahtar", "kaynak", "referans_url", "ozel_gun")}
-                for i in random.sample(bank_examples, min(5, len(bank_examples)))]
-    ctx = dict(today=today, products=products, product_keys=product_keys, examples=examples,
-               special=upcoming_special(today, cfg), liked=liked, disliked=disliked,
-               recent_titles=recent_titles, ref_targets=ref_targets, used_refs=used_refs,
-               n_short=n_short, n_urun=n_urun, urun_products=urun_products,
-               ilk_etap=cfg.get("ilk_etap_referans", True),
-               used_bank={i.get("bank_id") for i in all_ideas if i.get("bank_id")},
-               disliked_bank={i.get("bank_id") for i in disliked if i.get("bank_id")})
-
-    uyarilar = []
-    groq_key = os.environ.get("GROQ_API_KEY", "").strip()
-    ctx["gundem"] = None
-    if groq_key:
-        ctx["gundem"] = get_trends(groq_key, today, cfg.get("groq_modelleri", ["openai/gpt-oss-120b", "openai/gpt-oss-20b"]),
-                                   uyarilar)
-    else:
-        log("no GROQ_API_KEY: skipping trends")
-
-    kisa, urun, model = [], [], None
-    key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not key:
-        uyarilar.append("Gemini anahtarı yok: fikirler yedek bankadan")
-    if key:
-        items, model = ask_gemini(ctx, key, cfg.get("gemini_modelleri", ["gemini-3.8-flash"]), uyarilar)
-        avoid = recent_titles + [i["baslik"] for i in disliked]
-        for raw in items or []:
-            tur = raw.get("tur") if isinstance(raw, dict) and raw.get("tur") in ("kisa", "urun") else "kisa"
-            idea = validate(raw, tur)
-            if not idea:
-                log(f"rejected (schema): {str(raw)[:80]}")
-                continue
-            if any(similar(idea["baslik"], t) for t in avoid) or any(
-                    similar(idea["ekran_yazisi"], d["ekran_yazisi"]) for d in disliked):
-                log(f"rejected (repeat): {idea['baslik']}")
-                continue
-            target = kisa if tur == "kisa" else urun
-            if len(target) < (n_short if tur == "kisa" else n_urun):
-                target.append(idea)
-                avoid.append(idea["baslik"])
-    else:
-        log("no GEMINI_API_KEY: using bank")
-
-    from_bank = 0
-    if len(kisa) < n_short:
-        extra = pick_from_bank(bank, n_short - len(kisa), "kisa", ctx, kisa)
-        kisa += extra
-        from_bank += len(extra)
-    if len(urun) < n_urun:
-        extra = pick_from_bank(bank, n_urun - len(urun), "urun", ctx, urun)
-        urun += extra
-        from_bank += len(extra)
-
-    ref_by_no = {r["no"]: r for r in refs}
-    fikirler = []
-    for n, idea in enumerate(kisa + urun, 1):
-        idea["id"] = f"{today.isoformat()}-{n}"
-        if idea.get("referans") in ref_by_no:
-            idea["referans_url"] = ref_by_no[idea["referans"]]["url"]
-        else:
-            idea["referans"] = None
-            idea.pop("referans_url", None)
-        fikirler.append(idea)
-
-    kaynak = "gemini" if model and from_bank == 0 else ("karisik" if model else "yedek")
-    if model and from_bank:
-        uyarilar.append(f"Gemini'nin {from_bank} fikri elendi, yerine yedek bankadan geldi")
-    day = {"tarih": today.isoformat(), "uretildi": now.isoformat(timespec="minutes"),
-           "kaynak": kaynak, "model": model, "gundem": ctx["gundem"], "uyarilar": uyarilar,
-           "fikirler": fikirler}
-    if force:
-        # Regenerated ideas reuse today's ids: drop votes cast on the replaced ideas.
-        state = read_json(DOCS_DATA / "oylar.json", {"oylar": {}, "islenen": []})
-        stale = [k for k in state.get("oylar", {}) if k.startswith(today.isoformat() + "-")]
-        if stale:
-            for k in stale:
-                del state["oylar"][k]
-            write_json(DOCS_DATA / "oylar.json", state)
-            log(f"cleared {len(stale)} votes of replaced ideas")
-    write_json(out_path, day)
-    index = read_json(DOCS_DATA / "index.json", {"gunler": []})
-    index["gunler"] = sorted(set(index["gunler"]) | {today.isoformat()}, reverse=True)
-    write_json(DOCS_DATA / "index.json", index)
-    log(f"wrote {out_path.name}: {len(kisa)} short + {len(urun)} product, source={kaynak}")
-
-    topic = os.environ.get("NTFY_TOPIC", "").strip()
-    if topic and not os.environ.get("DRY_RUN"):
-        try:
-            notify(topic, day, page_url(cfg))
-        except Exception as e:  # noqa: BLE001 - ideas are saved even if the push fails
-            log(f"ntfy failed: {e}")
+    day = read_json(DAY_DIR / f"{today.isoformat()}.json", None) or {
+        "tarih": today.isoformat(), "kaynak": None, "model": None, "gundem": None, "uyarilar": [], "fikirler": []}
+    run_daily(cfg, today, now, day, force)
+    run_requests(cfg, today, now, day)
 
 
 if __name__ == "__main__":

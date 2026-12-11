@@ -9,7 +9,7 @@ Bildirime dokununca fikir sayfası açılır. Bilgisayarının açık olması ge
 - **🎬 Çekildi**: videoyu çektin. Üstteki aylık sayaç bir artar (hedef: ayda 20 kısa + 5 ürün videosu).
 - **kopyala**: ekran yazısını ya da Instagram açıklamasını kopyalar.
 - **▶ Referans video**: fikrin uyarlandığı Rose and Roses videosunu Instagram'da açar.
-- Oyların uygulamaya ulaşması 20 dakika kadar sürebilir. Ertesi sabahın fikirleri oylarına göre üretilir.
+- Oyların uygulamaya ulaşması 5–15 dakika sürebilir. Ertesi sabahın fikirleri oylarına göre üretilir.
 
 ## Yeni ürün eklemek
 1. github.com'a gir, sağ üstten kendi hesabına gir, **reels-fikir** deposunu aç.
@@ -34,7 +34,16 @@ Aynı dosyadan şunlar da değişir:
 - `ilk_etap_referans`: `true` iken en çok izlenen 40 referans video sırayla uyarlanır; bitince kendiliğinden normale döner. Hemen kapatmak için `false` yap.
 - `ozel_gunler`: kendi özel günlerini ekle (bayram tarihlerini her yıl kontrol et).
 
-## Hemen yeni fikir almak
+## Fikirleri beğenmedim, yeni fikir istiyorum / bir videoyu uyarlatmak istiyorum
+Fikir sayfasında en üstteki **✨ Yeni fikir iste** kutusuna dokun:
+- **Ne istiyorsun?** kutusuna isteğini yaz (ör. "mikrofonla komik fikirler", "yağmurlu havada çekilecek bir şey"). Boş bırakırsan bugünkülerden farklı taze fikirler gelir.
+- Gördüğün bir videoyu uyarlatmak için **Video bağlantısı** kutusuna linkini yapıştır. Instagram videoların içini çoğu zaman göstermez; bu yüzden **videoda ne olduğunu bir cümleyle yaz**, fikir çok daha isabetli olur.
+- Kaç fikir ve türünü (Kısa Reels / Ürün videosu) seç, **Gönder**'e bas.
+- **5–15 dakika** içinde "✨ İsteğin hazır" bildirimi gelir; yeni fikirler sayfada "İsteğinle gelenler" başlığı altında görünür.
+- Android'de Instagram/TikTok'ta bir videonun **Paylaş** menüsünden "Reels Fikir" uygulamasını seçersen bağlantı kutuya kendiliğinden yazılır (sayfayı ana ekrana eklediysen).
+- Günde en fazla 6 istek (ayarlar.json'daki `gunluk_istek_limiti`).
+
+## Bugünün fikirlerini baştan üretmek
 Depoda üstteki **Actions** sekmesi → soldan **Gunluk fikir** → sağdaki **Run workflow** → "Bugünün fikirlerini şimdi (yeniden) üret" kutusunu işaretle → yeşil **Run workflow**. 1–2 dakika içinde bildirim gelir.
 
 ## Uygulamayı durdurmak / yeniden başlatmak
@@ -51,7 +60,7 @@ Depoda üstteki **Actions** sekmesi → soldan **Gunluk fikir** → sağdaki **R
 Her sabah Groq adlı ücretsiz bir yapay zekâ internette Türkiye'deki Reels/TikTok akımlarını ve gündemi arar. Bulduklarını fikir sayfasında **📈 Bu haftanın gündemi** başlığı altında görürsün; fikirlerin en az ikisi bunlara dayanır. Bu adım çalışmazsa fikirler yine gelir, sadece gündemsiz olur.
 
 ## Diğer cihazlar (iPad, MacBook, Sude'nin iPhone'u)
-Bildirim ve oylar ortaktır: kim hangi cihazdan 👍 / 👎 / 🎬 basarsa herkesin sayfasında görünür (20 dk içinde).
+Bildirim ve oylar ortaktır: kim hangi cihazdan 👍 / 👎 / 🎬 basarsa herkesin sayfasında görünür (5–15 dk içinde).
 - **iPhone / iPad:** App Store'dan **ntfy** kur → aç, bildirim iznine **İzin Ver** → sağ üst **+** → bildirim konusunu yaz (bilgisayardaki `GIZLI_BILDIRIM_KONUSU.txt` dosyasında) → **Subscribe**. Sayfayı ana ekrana eklemek için Safari'de sayfayı aç → **paylaş** (yukarı oklu kare) → **Ana Ekrana Ekle** → **Ekle**.
 - **MacBook:** ntfy'nin Mac uygulaması yok; tarayıcıdan kullanılır. Safari ya da Chrome'da **ntfy.sh/app** aç → **Subscribe to topic** → konuyu yaz → **Subscribe** → bildirim izni sorunca **İzin Ver**. Fikir sayfasını Dock'a eklemek için Safari'de sayfayı aç → üst menüde **Dosya → Dock'a Ekle**.
 - Konu adını Sude'ye yüz yüze ya da AirDrop ile ver; herkese açık bir yere yazma.
