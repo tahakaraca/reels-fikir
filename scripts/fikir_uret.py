@@ -704,7 +704,10 @@ def run_daily(cfg, today, now, day, force):
         if not os.environ.get("TARIH") and (now.hour, now.minute) < (hh, mm):
             log(f"not due yet ({now:%H:%M} < {hh:02d}:{mm:02d})")
             return
-    keep = [i for i in day["fikirler"] if i.get("istek")]  # on force, request ideas stay
+    votes = vote_state()  # on force, request ideas and ideas already voted on (liked, shot, dismissed) stay
+    keep = [i for i in day["fikirler"] if i.get("istek") or i["id"] in votes]
+    for i in keep:
+        i.pop("gundem_no", None)  # today's trend list is rebuilt, old numbers would point at the wrong item
     ctx = build_ctx(cfg, today, keep)
     ctx["n_short"] = int(cfg.get("gunluk_kisa_fikir", 5))
     if GUNLER[today.weekday()] == cfg.get("urun_videosu_gunu", "pazartesi").lower():
