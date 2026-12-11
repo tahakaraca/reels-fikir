@@ -58,6 +58,7 @@ Depoda üstteki **Actions** sekmesi → soldan **Gunluk fikir** → sağdaki **R
 
 ## Gündem araması (Groq)
 Her sabah Groq adlı ücretsiz bir yapay zekâ internette Türkiye'deki Reels/TikTok akımlarını ve gündemi arar. Bulduklarını fikir sayfasında **📈 Bu haftanın gündemi** başlığı altında görürsün:
+- **🔎** işaretli maddeler Google Trendler'den gelir: o gün Türkiye'de Google'da gerçekten çok aranan konular (maç, dizi, hava, özel gün…). Reels akımı değildir ama gerçek veridir; yapay zekâ uygun olanları 1-2 fikirde kullanır, hassas konuları (kaza, ölüm, siyaset) kullanmaz. Kapatmak için ayarlar.json'da `"google_trendler": false` yap.
 - **🔥** işaretli maddelerin kaynağı bulunmuştur (yanındaki "kaynak ↗" ile açabilirsin). **doğrulanmamış** yazanlar yapay zekânın tahminidir; ilham olarak kullan.
 - Bir maddeden fikir üretildiyse altında **→ Fikir: …** bağlantısı olur, dokununca o fikre gider. Fikre dönüşmemiş maddede **✨ Fikre çevir**'e basarsan 5–15 dk içinde o maddeden 1 çekime hazır fikir gelir.
 - Gündemden gelen fikirlerde **📈 gündemden** etiketi vardır.
