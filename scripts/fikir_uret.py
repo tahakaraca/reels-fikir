@@ -346,12 +346,16 @@ def ask_gemini(ctx, key, models, uyarilar):
 def clean_lines(text, marker):
     """Keeps the list after the last marker line, without citation marks, bullets or markdown."""
     text = re.sub(r"【[^】]*】", "", text or "")
-    parts = re.split(rf"(?im)^[#*\s]*{marker}[*\s]*$|{marker}", text)
-    if len(parts) > 1:
-        text = parts[-1]
+    # Only a marker at the start of a line counts: the same word inside a sentence must not cut the list.
+    starts = [m.end() for m in re.finditer(rf"(?im)^[#*\s|]*{marker}[*\s|]*$", text)]
+    tail = text[starts[-1]:] if starts else ""
+    if starts and tail.strip():
+        text = tail
     out = []
     for ln in text.splitlines():
-        ln = re.sub(r"\*\*|__|`", "", ln).strip(" *-•\t#")
+        ln = re.sub(r"\*\*|__|`", "", ln).strip(" *-•\t#|")
+        if re.fullmatch(r"[-:| ]+", ln):  # markdown table rule
+            continue
         ln = re.sub(r"^\d+[.)]\s*", "", ln).strip()
         if ln and not re.fullmatch(marker, ln, re.I):
             out.append(ln)
@@ -420,8 +424,12 @@ def get_trends(key, today, models, uyarilar):
     )
     text, err = groq_search(key, models, prompt)
     lines = []
-    for ln in (clean_lines(text, r"G[UÜ]NDEM\s*:?") if text else []):
-        m = re.match(r"(?i)^(g[uü][cç]l[uü]|zay[ıi]f)\s*[|:–-]?\s*(.+)", ln)
+    raw = clean_lines(text, r"G[UÜ]NDEM\s*:?") if text else []
+    tag = r"(?i)^(g[uü][cç]l[uü]|zay[ıi]f)\s*[|:–-]?\s*(.+)"
+    if any(re.match(tag, ln) for ln in raw):  # the list is in the asked format: drop surrounding sentences
+        raw = [ln for ln in raw if re.match(tag, ln)]
+    for ln in raw:
+        m = re.match(tag, ln)
         body = (m.group(2) if m else ln).strip(" |-–")
         url = re.search(r"https?://[^\s|)\]]+", body)
         if url and re.search(r"//(www\.)?(example|kaynak|site|domain)\.|kaynak-adresi|localhost", url.group(0), re.I):
@@ -435,6 +443,8 @@ def get_trends(key, today, models, uyarilar):
         if not count_strong(lines):
             log("trends raw tail: " + (text or "")[-700:].replace("\n", " / "))
         return lines
+    if text:
+        log("trends unparsed, raw tail: " + text[-700:].replace("\n", " / "))
     uyarilar.append({401: "Groq anahtarı geçersiz (yenisini al, GitHub'a ekle)",
                      429: "Groq günlük ücretsiz kotası doldu",
                      "net": "Groq'a ulaşılamadı",
