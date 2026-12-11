@@ -358,7 +358,8 @@ def clean_lines(text, marker):
 def groq_search(key, models, prompt):
     """Returns (text, error_code) from the first Groq model that answers with browser search."""
     err = None
-    for model in models:
+    # Browser search sometimes fails with "output_parse_failed": retry each model a few times.
+    for model in [m for m in models for _ in range(3)]:
         body = {"model": model, "messages": [{"role": "user", "content": prompt}],
                 "tools": [{"type": "browser_search"}], "tool_choice": "required",
                 "reasoning_effort": "low", "max_completion_tokens": 4000}
@@ -373,7 +374,7 @@ def groq_search(key, models, prompt):
         except urllib.error.HTTPError as e:
             log(f"groq {model} HTTP {e.code}: {e.read().decode('utf-8', 'replace')[:300]}")
             err = e.code
-            if e.code == 401:
+            if e.code in (401, 429):
                 break
         except Exception as e:  # noqa: BLE001
             log(f"groq {model} error: {type(e).__name__}: {e}")
