@@ -623,6 +623,15 @@ def main():
     day = {"tarih": today.isoformat(), "uretildi": now.isoformat(timespec="minutes"),
            "kaynak": kaynak, "model": model, "gundem": ctx["gundem"], "uyarilar": uyarilar,
            "fikirler": fikirler}
+    if force:
+        # Regenerated ideas reuse today's ids: drop votes cast on the replaced ideas.
+        state = read_json(DOCS_DATA / "oylar.json", {"oylar": {}, "islenen": []})
+        stale = [k for k in state.get("oylar", {}) if k.startswith(today.isoformat() + "-")]
+        if stale:
+            for k in stale:
+                del state["oylar"][k]
+            write_json(DOCS_DATA / "oylar.json", state)
+            log(f"cleared {len(stale)} votes of replaced ideas")
     write_json(out_path, day)
     index = read_json(DOCS_DATA / "index.json", {"gunler": []})
     index["gunler"] = sorted(set(index["gunler"]) | {today.isoformat()}, reverse=True)
