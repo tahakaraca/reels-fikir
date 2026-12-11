@@ -7,8 +7,8 @@ import urllib.request
 
 KEY = os.environ["GEMINI_API_KEY"].strip()
 MODELS = ["gemini-3.5-flash-lite", "gemini-3.5-flash"]
-PROMPT = ("Bu hafta TÃ¼rkiye'de Instagram Reels ve TikTok'ta viral olan akÄ±mlar, trend sesler ve video formatlarÄ± neler? "
-          "5 madde, kÄ±sa, her birinde kaynak.")
+PROMPT = ("Bu hafta Türkiye'de Instagram Reels ve TikTok'ta viral olan akımlar, trend sesler ve video formatları neler? "
+          "5 madde, kısa, her birinde kaynak.")
 
 for model in MODELS:
     body = {"contents": [{"role": "user", "parts": [{"text": PROMPT}]}], "tools": [{"google_search": {}}]}
