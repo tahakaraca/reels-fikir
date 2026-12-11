@@ -1,6 +1,16 @@
 {
- "oylar": {},
+ "oylar": {
+  "2026-12-11-1": {
+   "oy": "like",
+   "t": "2026-12-11T13:20:06+00:00",
+   "cekildi": false,
+   "cekildi_t": "2026-12-11T13:20:05.580Z"
+  }
+ },
  "islenen": [
-  "UNvnzAjpBmi2"
+  "UNvnzAjpBmi2",
+  "OzedkSssL74n",
+  "tBdEqEPp2e4w",
+  "cJyHrH0RkAun"
  ]
 }
