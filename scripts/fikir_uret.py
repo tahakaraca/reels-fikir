@@ -403,24 +403,26 @@ def get_trends(key, today, models, uyarilar):
         "trend sesler/şarkılar, video formatları ve herkesin konuştuğu gündem konuları (dizi, maç, olay, hava, özel gün). "
         "Hediye, kamera, teknoloji, çiftler, nostalji ve oyunla ilgili olanlara öncelik ver. "
         "Bulamadığın şeyi uydurma; emin olmadığın tarihli bilgiyi yazma. "
-        "En sonda 'GUNDEM:' yazan bir satır koy ve altına en fazla 10 madde yaz, her madde tek satır ve şu biçimde: "
-        "'GUCLU | akım/konu - kısaca ne olduğu - bir kamera/teknoloji hediye mağazasının Reels'ine nasıl uyarlanır' "
-        "ya da aynı biçimde 'ZAYIF | ...'. GUCLU sadece şu durumda: bu hafta Türkiye'de gerçekten çok yayılmış/viral olduğuna "
-        "dair kaynak bulduysan VE kamera, konsol, mikrofon gibi ürünlere doğal şekilde uyarlanabiliyorsa. "
-        "Emin değilsen ZAYIF yaz. Önce GUCLU olanları yaz."
+        "En sonda 'GUNDEM:' yazan bir satır koy ve altına en fazla 10 madde yaz. Her madde TEK satır ve TAM OLARAK şu biçimde:\n"
+        "GUCLU | akım/konu - kısaca ne olduğu - kamera/teknoloji hediye mağazasının Reels'ine nasıl uyarlanır | https://kaynak-adresi\n"
+        "ya da aynı biçimde ZAYIF ile başlayan satır. GUCLU sadece şu durumda: arama sonuçlarında bu hafta Türkiye'de gerçekten "
+        "yayıldığını gösteren bir kaynak bulduysan VE ürünlere doğal şekilde uyarlanabiliyorsa. Satırın sonuna o kaynağın tam "
+        "adresini yaz. Kaynak bulamadığın her madde ZAYIF'tır. Önce GUCLU olanları yaz."
     )
     text, err = groq_search(key, models, prompt)
     lines = []
     for ln in (clean_lines(text, r"G[UÜ]NDEM\s*:?") if text else []):
         m = re.match(r"(?i)^(g[uü][cç]l[uü]|zay[ıi]f)\s*[|:–-]?\s*(.+)", ln)
-        if m:
-            strong = m.group(1).lower().startswith("g")
-            lines.append(("🔥 " if strong else "") + m.group(2).strip(" |-–"))
-        else:
-            lines.append(ln)
+        body = (m.group(2) if m else ln).strip(" |-–")
+        url = re.search(r"https?://[^\s|)\]]+", body)
+        body = re.sub(r"\s*\|?\s*\(?(kaynak:?)?\s*https?://[^\s|)\]]+\)?", "", body, flags=re.I).strip(" |-–")
+        strong = bool(m and m.group(1).lower().startswith("g") and url)  # strong only with a source
+        lines.append(("🔥 " if strong else "") + body + (f" ({url.group(0)})" if url else ""))
     lines = sorted(lines, key=lambda s: not s.startswith("🔥"))[:10]
     if lines:
         log(f"trends ok ({len(lines)} items, {count_strong(lines)} strong)")
+        if not count_strong(lines):
+            log("trends raw tail: " + (text or "")[-700:].replace("\n", " / "))
         return lines
     uyarilar.append({401: "Groq anahtarı geçersiz (yenisini al, GitHub'a ekle)",
                      429: "Groq günlük ücretsiz kotası doldu",

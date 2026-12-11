@@ -169,7 +169,8 @@ function gundemBox(d, data) {
     if (ideas.length) action = ideas.map((i) => `<a class="gundem-link" href="#k-${esc(i.id)}">→ Fikir: ${esc(i.baslik)}</a>`).join("");
     else if (waiting) action = `<span class="gundem-link">⏳ Fikre çevriliyor…</span>`;
     else if (d === S.days[0]) action = `<button class="cevir" data-cevir="${no}">✨ Fikre çevir</button>`;
-    return `<li><span class="no">${no}.</span> ${esc(g)}${action ? `<div>${action}</div>` : ""}</li>`;
+    const text = esc(g).replace(/\(?(https?:\/\/[^\s()]+)\)?/g, (_, u) => ` <a class="kaynak" href="${u}" target="_blank" rel="noopener">kaynak ↗</a>`);
+    return `<li><span class="no">${no}.</span> ${text}${action ? `<div>${action}</div>` : ""}</li>`;
   }).join("");
   const used = data.gundem.filter((_, n) => data.fikirler.some((i) => i.gundem_no === n + 1)).length;
   return `<details class="gundem" ${S.gundemOpen ? "open" : ""}><summary>📈 Bu haftanın gündemi (${data.gundem.length} akım, ${used} tanesi fikirde)</summary>
