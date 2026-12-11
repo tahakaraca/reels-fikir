@@ -27,3 +27,9 @@ and pushes "İsteğin hazır". Idea ids are never reused (`son_no`), so old vote
 - `scripts/build_bank.py`: rebuilds `data/bank.json` + `data/referanslar.json` from ANALIZ.md / ORNEK_FIKIRLER.md and templates.
 - `docs/`: the phone page (index.html, app.js, style.css) and generated data.
 - Test locally without network side effects: `$env:DRY_RUN='1'; $env:TARIH='2026-12-14'; python scripts/fikir_uret.py`, then delete the test day file and reset `docs/data/index.json`.
+
+## Idea chat
+- `sohbet/` is a Cloudflare Worker (`reels-sohbet`, https://reels-sohbet.reels-fikir.workers.dev) that answers per-idea chat
+  instantly with Gemini. Its `GEMINI_API_KEY` is a Worker secret (set by the user with `npx wrangler@4 secret put GEMINI_API_KEY`).
+- Deploy: `cd sohbet; npx wrangler@4 deploy` (logged in with `wrangler login`). The page reads the URL from `sohbet_url` in `docs/data/site.json`.
+- The Worker loads the idea from the published day file itself and only accepts the GitHub Pages origin. Chat history lives in the browser's localStorage.

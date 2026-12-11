@@ -1,7 +1,8 @@
 {
- "oy_konusu": "oy-bwBxm2hXD7usffxKYOXy4N0P",
- "hedef": {
-  "kisa": 20,
-  "urun": 5
- }
+  "oy_konusu": "oy-bwBxm2hXD7usffxKYOXy4N0P",
+  "hedef": {
+    "kisa": 20,
+    "urun": 5
+  },
+  "sohbet_url": "https://reels-sohbet.reels-fikir.workers.dev"
 }

@@ -5,6 +5,7 @@ Bildirime dokununca fikir sayfası açılır. Bilgisayarının açık olması ge
 
 ## Fikir sayfası
 - **👍 Çekelim**: fikri beğendin. Bu tarzdaki fikirler daha sık gelir, fikir "Çekilecekler" sekmesine eklenir.
+- **💬 Bu fikir hakkında sor / detaylandır**: o fikre özel bir sohbet sayfası açar. Anlamadığın yeri, nasıl çekeceğinizi ya da fikri nasıl daha iyi yapabileceğinizi sor; yapay zekâ fikri ve ürünleri bilerek birkaç saniyede cevap verir. Sohbet o cihazda saklanır (telefondaki sohbet iPad'de görünmez). Günlük ücretsiz kota dolarsa ertesi gün yine çalışır.
 - **👎 Ele**: fikri beğenmedin. Benzer fikirler bir daha gelmez. Fikir listeden kalkar ve **Elenen** sekmesine gider; orada sadece başlıklar görünür, başlığa dokununca ayrıntısı açılır. Yanlışlıkla elediysen o sayfada "↩ Geri al"a bas.
 - **🎬 Çekildi**: videoyu çektin. Üstteki aylık sayaç bir artar (hedef: ayda 20 kısa + 5 ürün videosu).
 - **kopyala**: ekran yazısını ya da Instagram açıklamasını kopyalar.
