@@ -4,3 +4,6 @@ BASLA.md
 GIZLI_*.txt
 __pycache__/
 .claude/
+.wrangler/
+sohbet/.wrangler/
+node_modules/
