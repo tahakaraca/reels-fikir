@@ -1,129 +1,117 @@
 {
  "tarih": "2026-12-11",
- "uretildi": "2026-12-11T16:48+03:00",
+ "uretildi": "2026-12-11T16:50+03:00",
  "kaynak": "gemini",
- "model": "gemini-3.6-flash",
- "gundem": [
-  "“Aşk Şarkısı Remix” – eski popüler aşk şarkısının TikTok‑ta remix’i, çiftlerin duygusal anlarını gösteren kısa videolar – bir fotoğraf makinesi mağazası, çiftlerin fotoğraf çekim anlarını bu şarkıyla eşleştirerek Reels’te “öncesi/sonrası” formatı oluşturabilir.",
-  "“Retro Game Challenge” – 90‑lar ve 2000‑li yılların klasik arcade oyunlarıyla yapılan yüksek skor yarışmaları – bir oyun konsolu satıcısı, eski konsolların kutu açılışını ve oyun anlarını bu challenge ile birleştirerek Reels’e dönüştürebilir.",
-  "“Kış Pikniği” – soğuk havada dışarıda yemek yemeyi gösteren eğlenceli videolar, genellikle sıcak çikolata ve kış temalı atıştırmalıklarla – bir kamera mağazası, kışın dış mekan fotoğrafçılığı ipuçlarını bu temada sunabilir.",
-  "“Mikrofon Ses Efekti” – TikTok’ta sesleri değiştirerek komik diyaloglar yaratma trendi – bir mikrofon/akustik ekipman satıcısı, ses efektli konuşmaları ürün tanıtımıyla birleştirerek Reels’de gösterebilir.",
-  "“Yılbaşı Hediyeleri Unboxing” – yılbaşı öncesi popüler hediye kutularının açılış videoları – bir hediye ve kamera mağazası, yeni nesil kamera aksesuarlarını hediye kutusu gibi sunup unboxing videosu hazırlayabilir.",
-  "“Sokak Röportajı: 2026’da En İyi Film” – sokakta geçen yılın en çok konuşulan dizi/film hakkında kısa anketler – bir kamera mağazası, röportajları ürün demo çekimleriyle birleştirerek Reels’de kullanabilir.",
-  "“Çiftler Karaoke” – popüler şarkıların karaoke versiyonlarıyla çiftlerin duet yaptığı videolar – bir ses kayıt cihazı mağazası, çiftlerin karaoke anlarını cihaz tanıtımıyla eşleştirerek paylaşabilir.",
-  "“Nostalji Fotoğraf Albümü” – eski fotoğraf makineleriyle çekilen anıların dijitalleştirilmesi trendi – bir fotoğraf makinesi mağazası, vintage kamera ile yeni fotoğraf tekniklerini gösteren Reels yapabilir.",
-  "“E-Spor Turnuva Highlights” – haftanın öne çıkan e‑spor maç klipleri ve analizleri – bir oyun konsolu satıcısı, turnuva özetlerini ürün tanıtımlarıyla birleştirerek Reels’de sunabilir.",
-  "“Hava Durumu Dansı” – yağmur ya da kar yağdığında dans eden kullanıcıların videoları – bir kamera mağazası, yağmurlu ortamda su geçirmez kamera özelliklerini gösteren dans temalı Reels hazırlayabilir."
+ "model": "gemini-3.8-flash",
+ "gundem": null,
+ "uyarilar": [
+  "Groq gündem araması hata verdi (kod 400)"
  ],
- "uyarilar": [],
  "fikirler": [
   {
    "tur": "kisa",
-   "baslik": "Bizim Şekerlerimiz",
+   "baslik": "Onunki ve benimki",
    "kalip": "Sahiplenme POV'u",
    "urun": "Dijital kamera",
    "kim": "ikisi",
-   "ilk_2_saniye": "Taha ve Sude ellerinde pembe ve siyah dijital kameralarla yan yana durur",
-   "ekran_yazisi": "bizim şekerlerimiz 🍬💕",
+   "ilk_2_saniye": "Sude'nin elinde pembe dijital kamera varken kadraja Taha'nın siyah dijital kameralı eli girer",
+   "ekran_yazisi": "onunki vs benimki 🍬🖤",
    "cekim": [
-    "Taha siyah kamerayı, Sude pembe kamerayı öne doğru uzatır",
-    "İkisi birbirine bakıp gülümser",
-    "Kameraların flaşları aynı anda patlar"
+    "Sude'nin elinde renkli kasalı dijital kamera odaklı durur",
+    "Taha kendi siyah dijital kamerasını yanına getirip kameraları hafifçe tokuşturur",
+    "İkisi aynı anda deklanşöre basar ve flaşlar patlar"
    ],
    "sure": "6 sn",
-   "ses": "trend tatlı akustik ses",
-   "aciklama": "Sizce pembe mi siyah mı? 🍬 Sevdiğin kişiyi etiketle, sana hangisini alacağını söylesin 📸✨",
+   "ses": "tatlı, neşeli trend ses",
+   "aciklama": "Bizim şekerler🍬 Biri ona biri bana… Birlikte böyle bir takım olmak istediğin kişiye gönder 🤍",
    "zorluk": 1,
    "referans": 1,
-   "id": "2026-12-11-6",
+   "id": "2026-12-11-11",
    "referans_url": "https://www.instagram.com/reel/DWE5gJsDA_5/"
   },
   {
    "tur": "kisa",
-   "baslik": "Telefonu Bırak Anı Yaşa",
+   "baslik": "Telefonu bırak anı yaşa",
    "kalip": "Anı/duygu",
    "urun": "5K kamera",
-   "kim": "Sude",
-   "ilk_2_saniye": "Sude'nin elinde minik 5K kamera, arkada deniz ve gün batımı manzarası",
-   "ekran_yazisi": "telefonunu kenara bırak ve anın tadını çıkar 🥹",
+   "kim": "ikisi",
+   "ilk_2_saniye": "Sude telefonu masaya ekranı kapalı bırakıp eline 5K kamerayı alır",
+   "ekran_yazisi": "telefonunu bir kenara bırak, anın tadını çıkar 🌅",
    "cekim": [
-    "Sude telefonu cebine koyar ve 5K kamerayı açar",
-    "Kameranın ekranından gün batımı manzarasını çeker",
-    "Taha ile birlikte manzarayı izlerken arkadan yakın çekim"
+    "Sude masadaki telefonu ters çevirip kenara iter ve 5K kamerayı eline alır",
+    "Kameranın ekranından Taha'nın gülümseyen yüzü ve arkadaki gün batımı manzarası görünür",
+    "Taha ve Sude'nin 5K kamerayla birbirlerini gülerek kaydettikleri an"
    ],
-   "sure": "12 sn",
-   "ses": "duygusal yavaş trend ses",
-   "aciklama": "Bazen sadece anı yaşamak gerekir... 🤍 Sürekli telefona bakan o arkadaşına gönder 📱👇",
+   "sure": "14 sn",
+   "ses": "duygusal, huzurlu trend enstrümantal ses",
+   "aciklama": "Bazen bildirimleri kapatıp sadece anı kaydetmek gerekir 🤍 2027'ye girmeden önce en güzel anlarını kiminle biriktirmek istersin? Etiketle 🥹",
    "zorluk": 1,
    "referans": 2,
-   "id": "2026-12-11-7",
+   "id": "2026-12-11-12",
    "referans_url": "https://www.instagram.com/reel/DRfOorHDJJn/"
   },
   {
    "tur": "kisa",
-   "baslik": "En Nostaljik Yılbaşı Hediyesi",
+   "baslik": "Zaman makinesi konsol",
    "kalip": "Nostalji / 2000'ler",
    "urun": "Retro el konsolu",
    "kim": "Taha",
-   "ilk_2_saniye": "Kırmızı yılbaşı hediye kutusundan çıkan retro el konsolu",
-   "ekran_yazisi": "en nostaljik yılbaşı hediyesi bu olabilir mi? 🎄🎮",
+   "ilk_2_saniye": "Taha yılbaşı ağacı altındaki hediye paketini açar, içinden cebe sığan retro konsol çıkar",
+   "ekran_yazisi": "çocukluğumuza dönüyoruz, en nostaljik hediye bu 🕹️",
    "cekim": [
-    "Yılbaşı ağacı altında hediye kutusunun açılması",
-    "Taha'nın konsolu açıp çocukluk oyununu başlatması",
-    "Sude'nin şaşkınlıkla yanına oturup izlemesi"
+    "Yılbaşı ağacı dibinde hediye paketinin heyecanla açılışı",
+    "Retro el konsolunun güç tuşuna basılması ve eski piksel oyun ekranının açılması",
+    "Taha'nın oyunu oynarken yüzündeki çocuksu tebessüm"
    ],
-   "sure": "14 sn",
-   "ses": "yılbaşı temalı nostaljik melodi",
-   "aciklama": "Çocukluğuna dönmek isteyenlere yılbaşının en tatlı sürprizi 🥹🎮 Yılbaşında sana bunu almasını istediğin kişiyi etiketle!",
+   "sure": "12 sn",
+   "ses": "8-bit retro oyun müziği ile trend geçiş sesi",
+   "aciklama": "Eski oyunlar yüklü bu minik konsol tam bir zaman makinesi 🎮 Çocukken atari başından kalkmadığın o arkadaşını yoruma etiketle 🥹",
    "zorluk": 1,
-   "gundem_no": 5,
    "referans": 3,
-   "id": "2026-12-11-8",
+   "id": "2026-12-11-13",
    "referans_url": "https://www.instagram.com/reel/DRuv7ZKjEjV/"
   },
   {
    "tur": "kisa",
-   "baslik": "Öncesi ve Sonrası Flaşlı Kareler",
-   "kalip": "Paylaşım tetikleyici",
-   "urun": "4K kamera",
+   "baslik": "Kavgasız selfie çözümü",
+   "kalip": "Kişilik tipi / relatable",
+   "urun": "MagSafe arka ekran",
    "kim": "ikisi",
-   "ilk_2_saniye": "Taha ve Sude el ele yürürken Taha'nın cebinden 4K kamerayı çıkarması",
-   "ekran_yazisi": "birlikte çekildiğimiz o ilk kare ve şimdikiler 📸🤍",
+   "ilk_2_saniye": "Taha ve Sude selfie açısı yüzünden tartışırken Sude bıkkın bir yüz ifadesi yapar",
+   "ekran_yazisi": "birlikte fotoğraf çekilirken kavga etmeme aleti 😭",
    "cekim": [
-    "Aşk şarkısı remix çalan anda yürüyüş sahnesi",
-    "Birdenbire 4K kamerayla çekilmiş flaşlı nostaljik fotoğraf karesine geçiş",
-    "Çiftin kameranın arkasındaki gülüşme anı"
+    "Taha telefonu tutar ama açıyı ayarlayamaz, Sude ekrana bakıp memnuniyetsizce başını sallar",
+    "Sude MagSafe arka ekranı 'çıt' diye telefonun arkasına mıknatısla yapıştırır",
+    "Arka kamerayla poz verirken ikisi de manyetik ekranda kendilerini görüp anında gülümser"
    ],
-   "sure": "10 sn",
-   "ses": "trend aşk şarkısı remix",
-   "aciklama": "4K kameranın o tatlı estetiği... 📸🤍 Sevdiğinle böyle bir anı biriktirmek için etiketle!",
+   "sure": "9 sn",
+   "ses": "komik diyalog / eğlenceli trend ses",
+   "aciklama": "Her fotoğrafta 'bir de beni çek, bu açı kötü' tartışması yaşayan çiftler burada mı? 😂 MagSafe arka ekranla artık herkes kadrajda. Sevgiline gizli mesaj olarak gönder 🤭",
    "zorluk": 1,
-   "gundem_no": 1,
    "referans": null,
-   "id": "2026-12-11-9"
+   "id": "2026-12-11-14"
   },
   {
    "tur": "kisa",
-   "baslik": "Ses Efektli Çift Atışması",
-   "kalip": "Mizah / ürünü konuşturmak",
-   "urun": "Kablosuz mikrofon",
-   "kim": "ikisi",
-   "ilk_2_saniye": "Sude yakasına kablosuz mikrofonu takıp komik ses tonuyla konuşur",
-   "ekran_yazisi": "kablosuz mikrofonu ilk kez deneyince biz 🗣️😂",
+   "baslik": "Erkek arkadaşa yılbaşı hediyesi",
+   "kalip": "Hediye sorusu",
+   "urun": "Aksiyon kamerası",
+   "kim": "Sude",
+   "ilk_2_saniye": "Sude elinde kırmızı kurdeleli kutuyla kameraya fısıldayarak bakar",
+   "ekran_yazisi": "erkek arkadaşına yılbaşında ne alacağını bilmeyen kızlar toplansın 🎁",
    "cekim": [
-    "Sude yakasındaki mikrofona inceltilmiş ses efektiyle Taha'ya takılır",
-    "Taha mikrofonu alıp kendi yakasına takar ve komik cevap verir",
-    "İkisinin de kahkahası mikrofonun net sesiyle duyulur"
+    "Sude yılbaşı süsleri önünde aksiyon kamerasını kutusundan çıkarıp gösterir",
+    "Hızlı geçişle kameranın Taha'nın arabasının torpidosuna ve bisiklet gidonuna takılı hâlleri görünür",
+    "Sude kamerayı ekrana doğru uzatıp 'aradıgın hediye bu' der gibi göz kırpar"
    ],
-   "sure": "9 sn",
-   "ses": "orijinal konuşma sesi",
-   "aciklama": "Kablosuz mikrofonla ses kaydı almak hiç bu kadar eğlenceli olmamıştı 😂 Birlikte saçmalayabileceğin o arkadaşını etiketle!",
+   "sure": "8 sn",
+   "ses": "yılbaşı temalı ritmik trend ses",
+   "aciklama": "Kaska, bisiklete, arabaya takılan aksiyon kamerası ile bu yılbaşında hediyenin kralını vermiş olacaksın 🏎️ Yılbaşı hediyesi arayan arkadaşına gönder, kurtulsun!",
    "zorluk": 1,
-   "gundem_no": 4,
    "referans": null,
-   "id": "2026-12-11-10"
+   "id": "2026-12-11-15"
   }
  ],
  "yogun": false,
- "son_no": 10
+ "son_no": 15
 }
