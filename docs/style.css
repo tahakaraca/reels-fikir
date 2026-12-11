@@ -68,3 +68,26 @@ main { padding: 12px 12px 80px; max-width: 680px; margin: 0 auto; }
 .geri { border: 0; background: none; color: var(--accent); font: inherit; font-weight: 600; padding: 4px 2px 12px; }
 .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: var(--bg);
   padding: 10px 16px; border-radius: 999px; font-size: 14px; z-index: 10; }
+/* per-idea chat */
+.sohbet-ac { display: block; text-align: center; margin-top: 10px; padding: 10px; border-radius: 10px;
+  background: var(--chip); color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 600; }
+.sohbet-fikir { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; }
+.sohbet-fikir summary { font-weight: 600; cursor: pointer; }
+.sohbet-fikir summary .alt { font-weight: 400; color: var(--muted); font-size: 13px; }
+.sohbet-fikir .kart { border: 0; padding: 10px 0 0; margin: 0; }
+.mesajlar { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+.mesaj { max-width: 88%; padding: 9px 12px; border-radius: 14px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; }
+.mesaj.ben { align-self: flex-end; background: var(--accent); color: #fff; border-bottom-right-radius: 4px; }
+.mesaj.o { align-self: flex-start; background: var(--card); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+.mesaj.hata { color: var(--muted); }
+.mesaj.yaziyor { color: var(--muted); font-style: italic; }
+.oneriler { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.oneriler button { border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; font-size: 14px;
+  border-radius: 999px; padding: 6px 12px; text-align: left; }
+.sohbet-yaz { display: flex; gap: 8px; align-items: flex-end; position: sticky; bottom: 0; background: var(--bg);
+  padding: 8px 0 max(8px, env(safe-area-inset-bottom)); }
+.sohbet-yaz textarea { flex: 1; font: inherit; font-size: 16px; color: var(--ink); background: var(--card);
+  border: 1px solid var(--line); border-radius: 12px; padding: 9px 11px; resize: vertical; }
+.sohbet-yaz button { border: 0; background: var(--accent); color: #fff; font: inherit; font-weight: 600; border-radius: 12px; padding: 11px 14px; }
+.sohbet-yaz button:disabled { opacity: .5; }
+.sohbet-sil { border: 0; background: none; color: var(--muted); font: inherit; font-size: 13px; text-decoration: underline; padding: 6px 0; }

@@ -111,8 +111,55 @@ function card(i) {
       <button class="dislike ${v.oy === "dislike" ? "secili" : ""}" data-id="${esc(i.id)}" data-a="dislike">${v.oy === "dislike" ? "↩ Geri al" : "👎 Ele"}</button>
       <button class="shot ${v.cekildi ? "secili" : ""}" data-id="${esc(i.id)}" data-a="shot">${v.cekildi ? "✅ Çekildi" : "🎬 Çekildi"}</button>
     </div>
+    ${S.tab === "sohbet" || !S.site.sohbet_url ? "" : `<a class="sohbet-ac" href="#sohbet/${esc(i.id)}">💬 Bu fikir hakkında sor / detaylandır${chatLog(i.id).length ? ` (${Math.ceil(chatLog(i.id).length / 2)} mesaj)` : ""}</a>`}
   </article>`;
 }
+
+// ---- per-idea chat: answered instantly by the Cloudflare Worker in sohbet/ (keeps the AI key secret) ----
+const chatLog = (id) => { try { return JSON.parse(localStorage.getItem("sohbet:" + id) || "[]"); } catch { return []; } };
+const saveChat = (id, log) => localStorage.setItem("sohbet:" + id, JSON.stringify(log.slice(-40)));
+const CHAT_HINTS = ["Çekim sırasını adım adım, çok basit anlat", "Telefonu nasıl tutalım, nereden çekelim?",
+  "Bu fikri daha iyi nasıl yaparız?", "Hiç ekipmanımız yok, sadece telefonla nasıl çekeriz?"];
+
+function fmtMsg(t) {
+  return esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/^#{1,4}\s*(.+)$/gm, "<b>$1</b>").replace(/^\s*[-*]\s+/gm, "• ");
+}
+
+function chatView(i) {
+  const log = chatLog(i.id);
+  const msgs = log.map((m) => `<div class="mesaj ${m.kim === "ben" ? "ben" : "o"}${m.hata ? " hata" : ""}">${fmtMsg(m.metin)}</div>`).join("");
+  return `<button class="geri" data-geri>← Geri</button>
+    <details class="sohbet-fikir"><summary>💡 ${esc(i.baslik)} <span class="alt">(fikri görmek için dokun)</span></summary>${card(i)}</details>
+    <div class="mesajlar">${msgs || `<p class="ipucu">Bu fikirde anlamadığın yeri, neyi nasıl çekeceğini ya da fikri nasıl daha iyi yapabileceğinizi sor. Cevap birkaç saniyede gelir.</p>`}
+      ${S.chatBusy === i.id ? `<div class="mesaj o yaziyor">yazıyor…</div>` : ""}</div>
+    ${log.length ? "" : `<div class="oneriler">${CHAT_HINTS.map((h) => `<button data-oneri="${esc(h)}">${esc(h)}</button>`).join("")}</div>`}
+    <div class="sohbet-yaz"><textarea id="sohbet-metin" rows="2" placeholder="Mesajını yaz…">${esc(S.chatDraft || "")}</textarea>
+      <button id="sohbet-gonder" ${S.chatBusy ? "disabled" : ""}>Gönder</button></div>
+    ${log.length ? `<button class="sohbet-sil" data-sohbet-sil>Sohbeti temizle</button>` : ""}`;
+}
+
+async function sendChat(text) {
+  const id = S.detail;
+  text = (text || "").trim();
+  if (!text || S.chatBusy) return;
+  if (!S.site.sohbet_url) { toast("Sohbet henüz kurulmadı"); return; }
+  const log = chatLog(id).filter((m) => !m.hata);
+  log.push({ kim: "ben", metin: text.slice(0, 2000) });
+  saveChat(id, log); S.chatDraft = ""; S.chatBusy = id; render(); scrollChat();
+  let reply;
+  try {
+    const r = await fetch(S.site.sohbet_url, { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id, mesajlar: log }) });
+    const d = await r.json().catch(() => ({}));
+    reply = d.cevap ? { kim: "o", metin: d.cevap } : { kim: "o", metin: "⚠️ " + (d.hata || "Cevap alınamadı, tekrar dene"), hata: true };
+  } catch {
+    reply = { kim: "o", metin: "⚠️ Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.", hata: true };
+  }
+  saveChat(id, [...chatLog(id), reply]);
+  S.chatBusy = null;
+  if (S.tab === "sohbet" && S.detail === id) { render(); scrollChat(); }
+}
+function scrollChat() { const m = $(".sohbet-yaz"); if (m) m.scrollIntoView({ block: "end" }); }
 
 // ---- "new ideas" requests: sent to the vote topic, picked up by the workflow (every ~5 min) ----
 function myRequests() { try { return JSON.parse(localStorage.getItem("isteklerim") || "[]"); } catch { return []; } }
@@ -197,8 +244,10 @@ function render() {
   if (tm) { S.prefill = { text: tm.value, link: $("#istek-link").value }; S.formOpen = $(".istek").open; }
   const gd = $(".gundem");
   if (gd) S.gundemOpen = gd.open;
+  const cm = $("#sohbet-metin");
+  if (cm) S.chatDraft = cm.value;
   renderCounter();
-  const activeTab = S.tab === "detay" ? "elendi" : S.tab;
+  const activeTab = S.tab === "detay" ? "elendi" : S.tab === "sohbet" ? S.prevTab : S.tab;
   document.querySelectorAll("#sekmeler button").forEach((b) => b.classList.toggle("aktif", b.dataset.tab === activeTab));
   const main = $("#icerik");
   if (!S.days.length) { main.innerHTML = `<p class="bos">Henüz fikir yok. İlk fikirler bir sonraki sabah gelecek.</p>`; return; }
@@ -223,6 +272,9 @@ function render() {
       ? `<p class="ipucu">Elediğin fikirler. Ayrıntısını görmek için başlığa dokun; geri almak istersen açılan sayfada "↩ Geri al"a bas.</p><div class="gun-listesi">` +
         items.map((i) => `<a href="#fikir/${esc(i.id)}"><b>${esc(i.baslik)}</b><span class="alt">${fmtDay(i._gun)} · ${esc(i.urun)}</span></a>`).join("") + `</div>`
       : `<p class="bos">Elenen fikir yok.</p>`;
+  } else if (S.tab === "sohbet") {
+    const i = allIdeas().find((x) => x.id === S.detail);
+    main.innerHTML = i ? chatView(i) : `<button class="geri" data-geri>← Geri</button><p class="bos">Fikir bulunamadı.</p>`;
   } else if (S.tab === "detay") {
     const i = allIdeas().find((x) => x.id === S.detail);
     main.innerHTML = `<button class="geri" data-geri>← Geri</button>` + (i ? card(i) : `<p class="bos">Fikir bulunamadı.</p>`);
@@ -249,9 +301,16 @@ document.addEventListener("click", (e) => {
   if (cv) { convertTrend(Number(cv.dataset.cevir)); return; }
   const gl = e.target.closest(".gundem-link[href]");
   if (gl) { e.preventDefault(); document.getElementById(gl.getAttribute("href").slice(1))?.scrollIntoView({ behavior: "smooth" }); return; }
+  if (e.target.closest("#sohbet-gonder")) { sendChat($("#sohbet-metin").value); return; }
+  const on = e.target.closest("[data-oneri]");
+  if (on) { sendChat(on.dataset.oneri); return; }
+  if (e.target.closest("[data-sohbet-sil]")) {
+    if (confirm("Bu fikirle ilgili sohbet silinsin mi?")) { localStorage.removeItem("sohbet:" + S.detail); render(); }
+    return;
+  }
   if (e.target.closest("[data-geri]")) {
     if (history.length > 1 && S.cameFromList) history.back();
-    else { S.tab = "elendi"; history.replaceState(null, "", location.pathname); render(); }
+    else { S.tab = S.tab === "sohbet" ? S.prevTab || "bugun" : "elendi"; history.replaceState(null, "", location.pathname); render(); }
     return;
   }
   const b = e.target.closest(".dugmeler button");
@@ -265,7 +324,12 @@ function openHash() {
   const d = location.hash.slice(1);
   if (/^\d{4}-\d{2}-\d{2}$/.test(d) && S.days.includes(d)) { S.tab = "bugun"; S.openDay = d; render(); window.scrollTo(0, 0); }
   else if (d.startsWith("fikir/")) { S.cameFromList = S.tab === "elendi"; S.tab = "detay"; S.detail = d.slice(6); render(); window.scrollTo(0, 0); }
+  else if (d.startsWith("sohbet/")) {
+    if (S.tab !== "sohbet") { S.prevTab = S.tab === "detay" ? "elendi" : S.tab; S.cameFromList = true; }
+    S.tab = "sohbet"; S.detail = d.slice(7); render(); scrollChat();
+  }
   else if (!d && S.tab === "detay") { S.tab = "elendi"; render(); }
+  else if (!d && S.tab === "sohbet") { S.tab = S.prevTab || "bugun"; render(); }
 }
 
 async function init() {
