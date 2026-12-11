@@ -149,11 +149,11 @@ async function sendChat(text) {
   let reply;
   try {
     const r = await fetch(S.site.sohbet_url, { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id, mesajlar: log }) });
+      body: JSON.stringify({ id, mesajlar: log }), signal: AbortSignal.timeout(90000) });
     const d = await r.json().catch(() => ({}));
     reply = d.cevap ? { kim: "o", metin: d.cevap } : { kim: "o", metin: "⚠️ " + (d.hata || "Cevap alınamadı, tekrar dene"), hata: true };
   } catch {
-    reply = { kim: "o", metin: "⚠️ Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.", hata: true };
+    reply = { kim: "o", metin: "⚠️ Cevap gelmedi. İnternetini kontrol edip mesajını tekrar gönder.", hata: true };
   }
   saveChat(id, [...chatLog(id), reply]);
   S.chatBusy = null;

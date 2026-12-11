@@ -83,6 +83,7 @@ export default {
           method: "POST",
           headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
           body: payload,
+          signal: AbortSignal.timeout(25000),  // a stuck model must not hang the chat: try the next one
         });
         lastStatus = r.status;
         if (r.status === 429 || r.status >= 500 || r.status === 404) continue;
