@@ -2,3 +2,7 @@ name = "reels-sohbet"
 main = "index.js"
 compatibility_date = "2026-12-01"
 workers_dev = true
+
+# Starts the GitHub workflow every 5 minutes (GitHub cron never fired for this repo).
+[triggers]
+crons = ["*/5 * * * *"]

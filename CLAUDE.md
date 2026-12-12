@@ -32,4 +32,6 @@ and pushes "İsteğin hazır". Idea ids are never reused (`son_no`), so old vote
 - `sohbet/` is a Cloudflare Worker (`reels-sohbet`, https://reels-sohbet.reels-fikir.workers.dev) that answers per-idea chat
   instantly with Gemini. Its `GEMINI_API_KEY` is a Worker secret (set by the user with `npx wrangler@4 secret put GEMINI_API_KEY`).
 - Deploy: `cd sohbet; npx wrangler@4 deploy` (logged in with `wrangler login`). The page reads the URL from `sohbet_url` in `docs/data/site.json`.
+- The Worker also has a cron trigger (every 5 min) that dispatches `calis.yml` with the Worker secret `GITHUB_TOKEN`
+  (fine-grained, this repo only, Actions read/write), because GitHub's own schedule never fired for this repo.
 - The Worker loads the idea from the published day file itself and only accepts the GitHub Pages origin. Chat history lives in the browser's localStorage.
