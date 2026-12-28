@@ -1,0 +1,157 @@
+{
+ "tarih": "2026-12-28",
+ "kaynak": "gemini",
+ "model": "gemini-3.6-flash",
+ "gundem": [
+  "“Buzlu Kahve” - soğuk kahve tarif videosu - bir kamera/teknoloji mağazasının yeni soğutucu ürünlerini tanıtan kısa Reel formatı",
+  "“Retro Oyun Gecesi” - eski konsollarla nostaljik oyun akışı - retro oyun konsolları satışı için kullanılan bir video formatı",
+  "“Çiftler İçin En İyi Hediye” - çiftlere hediye önerileri ve paketleme - hediye paketleme hizmeti tanıtımında kullanılabilir",
+  "“Yeni Nesil Kamera Çekimi” - kısa sinematik çekim ipuçları - yeni kamera modellerinin Reels reklamı için uygun",
+  "“Maç Öncesi Heyecan” - yaklaşan büyük maç öncesi coşku ve tahminler - spor temalı hediyelik eşya promosyonu",
+  "“Yılbaşı Özel Gün Kutlaması” - yılbaşı dekorasyonu ve hediye önerileri - özel gün kampanyası Reels formatı",
+  "“Teknoloji Unboxing” - yeni akıllı telefon kutu açılışı - ürün tanıtımı için popüler unboxing formatı",
+  "“Nostalji Müzik Remix” - 90’lar şarkılarının modern remixleri - nostalji temalı hediye ürünleri için kullanılabilir",
+  "“Oyun Turnuvası” - kısa turnuva özetleri ve kazanan ilanı - oyun aksesuarları tanıtımı için ideal format",
+  "“Kamera Çekim İpuçları” - mobil fotoğrafçılık tüyoları - kamera mağazasının Reels’ine doğal uyum sağlar"
+ ],
+ "uyarilar": [],
+ "fikirler": [
+  {
+   "tur": "kisa",
+   "baslik": "Yılbaşı Gecesi Kim Kazanacak?",
+   "kalip": "İkilik / karşılaştırma",
+   "referans": null,
+   "gundem_no": 2,
+   "urun": "retro el konsolu",
+   "kim": "ikisi",
+   "ilk_2_saniye": "Taha ve Sude ellerinde minik retro el konsollarıyla koltukta yan yana hırsla tuşlara basıyor",
+   "ekran_yazisi": "yılbaşı gecesi planımız tam olarak bu 🎮🥹",
+   "cekim": [
+    "Taha ve Sude koltukta minik konsollarla kapışıyor",
+    "Konsolun ekranındaki retro oyun görüntüsüne yakın çekim",
+    "Kazananın sevinç gösterisi ve kaybedenin bulaşıkları yıkama kabullenişi"
+   ],
+   "sure": "10 sn",
+   "ses": "retro oyun ses efekti ve trend müzik",
+   "aciklama": "Yeni yıl gecesi retro oyun kapışmasına var mısınız? 🎮 Kaybeden bulaşıkları yıkar! Bunu yapacağın kişiyi etiketle 👇",
+   "zorluk": 1,
+   "id": "2026-12-28-1"
+  },
+  {
+   "tur": "kisa",
+   "baslik": "Cebimdeki Sinema Kampı",
+   "kalip": "Sahiplenme POV'u",
+   "referans": 1,
+   "gundem_no": 4,
+   "urun": "8K kamera",
+   "kim": "Sude",
+   "ilk_2_saniye": "Sude'nin eli 8K kamerayı gün batımına doğru tutuyor, ekranında muazzam bir manzara var",
+   "ekran_yazisi": "bu küçücük şeyin 8k çekmesi şaka mı 📸✨",
+   "cekim": [
+    "Sude kamerayı gün batımına doğru tutar",
+    "Kameranın ekranındaki 8K netliğe yakın çekim yapılır",
+    "Arka planda İstanbul boğaz manzarası flu görünür"
+   ],
+   "sure": "8 sn",
+   "ses": "trend acoustic ses",
+   "aciklama": "Cebine 8K sinematik kaliteyi sığdırmak… 📸 Görmesini istediğin arkadaşına gönder 🤍",
+   "zorluk": 1,
+   "id": "2026-12-28-2",
+   "referans_url": "https://www.instagram.com/reel/DWE5gJsDA_5/"
+  },
+  {
+   "tur": "kisa",
+   "baslik": "Bisiklet Gezisinde Taha",
+   "kalip": "Relatable",
+   "referans": 5,
+   "urun": "aksiyon kamerası",
+   "kim": "ikisi",
+   "ilk_2_saniye": "Taha'nın kaskına aksiyon kamerası takılmış, Sude ona bakıp gülüyor",
+   "ekran_yazisi": "sevgilime aksiyon kamerası alırsam ne olur 🚲 viral anlar yükleniyor",
+   "cekim": [
+    "Taha kaskına kamerayı sabitler",
+    "Kameranın gözünden Sude'nin bisiklet sürerkenki eğlenceli anı gösterilir",
+    "İkisinin bisiklet sürerkenki kahkahaları kadraja girer"
+   ],
+   "sure": "12 sn",
+   "ses": "hareketli trend ses",
+   "aciklama": "Kaskına taktı, tüm şehri çekiyor 🚲 Macera tutkunu sevgilini etiketle!",
+   "zorluk": 2,
+   "id": "2026-12-28-3",
+   "referans_url": "https://www.instagram.com/reel/DS-nOGwDGlO/"
+  },
+  {
+   "tur": "kisa",
+   "baslik": "Arka Kamerayla Çekilme Devri",
+   "kalip": "Paylaşım tetikleyici",
+   "referans": 4,
+   "urun": "MagSafe arka ekran",
+   "kim": "Sude",
+   "ilk_2_saniye": "Sude telefonun arkasındaki mıknatıslı ekranı tık diye yapıştırıp makyajını kontrol ediyor",
+   "ekran_yazisi": "arka kamerayla kendini görüp çekilmek mi? bu tam bizlik 🎀",
+   "cekim": [
+    "MagSafe ekranın telefonun arkasına mıknatısla şıkça yapışması",
+    "Ekranda Sude'nin kendisini net şekilde görmesi",
+    "Arka kamerayla çekilen kusursuz selfie karesi"
+   ],
+   "sure": "9 sn",
+   "ses": "pop trend ses",
+   "aciklama": "Ön kamera kalitesizliğine son 📸 Ekranda kendini görüp çekilen kızlar burada mı? 🤍",
+   "zorluk": 1,
+   "id": "2026-12-28-4",
+   "referans_url": "https://www.instagram.com/reel/DZTFKdZo_1z/"
+  },
+  {
+   "tur": "kisa",
+   "baslik": "Sokak Röportajcısı Taha",
+   "kalip": "Mizah / ürünü konuşturmak",
+   "referans": 11,
+   "urun": "kablosuz mikrofon",
+   "kim": "ikisi",
+   "ilk_2_saniye": "Taha yakasındaki mini kablosuz mikrofonu düzeltip Sude'ye ciddi bir edayla yaklaşır",
+   "ekran_yazisi": "yakasına kablosuz mikrofon takılınca aniden spiker olan erkek 😂",
+   "cekim": [
+    "Taha kablosuz mikrofonu yakasına takar",
+    "Sude'ye 'Sayın seyirciler bugün ne yiyeceğiz?' diye sorar",
+    "Cızırtsız, son derece net ses kalitesi vurgulanır"
+   ],
+   "sure": "11 sn",
+   "ses": "orijinal konuşma sesi ve komik arka plan müziği",
+   "aciklama": "Kablosuz mikrofonu takınca gelen o spiker özgüveni 😂 İçerik üreten arkadaşına gönder!",
+   "zorluk": 1,
+   "id": "2026-12-28-5",
+   "referans_url": "https://www.instagram.com/reel/DSfPrHYjCTA/"
+  },
+  {
+   "tur": "urun",
+   "baslik": "Detay Tutkunlarına: 4K Kamera",
+   "kalip": "Ürün sihri",
+   "referans": 3,
+   "urun": "4K kamera",
+   "kim": "Sude",
+   "ilk_2_saniye": "Sude 4K kamerayı kutusundan çıkarıp kameraya doğru çevirir ve flaşı patlatır",
+   "ekran_yazisi": "4k netliğiyle anı biriktirmek 📸",
+   "ozellikler": [
+    "4K yüksek çözünürlük kalitesi",
+    "Avuç içine sığacak kadar küçük ve şık tasarım",
+    "Karanlıkta bile canlı kareler için güçlü flaş"
+   ],
+   "cekim": [
+    "Sude kamerayı kutusundan çıkarır ve tasarım detaylarını gösterir",
+    "Kameranın 4K çözünürlüğünü ve menüsünü ekranda sergiler",
+    "Flaşlı bir çekim yaparak çıkan retro ve net fotoğrafı gösterir",
+    "Kameranın avuç içindeki compact boyutunu vurgular"
+   ],
+   "sure": "45 sn",
+   "ses": "Sude'nin akıcı ve samimi sesli anlatımı",
+   "aciklama": "4K çözünürlük ve retro şıklık tek bir kamerada! 📸 Hem cebe sığıyor hem de anılarınızı en yüksek kalitede saklıyor. Detaylar ve sipariş için profildeki linke tıkla ✨",
+   "kapanis": "Tüm anılarını 4K netliğinde saklamak için profildeki bağlantıya tıkla!",
+   "zorluk": 2,
+   "id": "2026-12-28-6",
+   "referans_url": "https://www.instagram.com/reel/DRuv7ZKjEjV/"
+  }
+ ],
+ "uretildi": "2026-12-28T08:31+03:00",
+ "yogun": false,
+ "son_no": 6
+}
