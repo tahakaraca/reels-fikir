@@ -1,0 +1,127 @@
+{
+ "tarih": "2026-12-29",
+ "kaynak": "gemini",
+ "model": "gemini-3.6-flash",
+ "gundem": [
+  "#DilekTaşı akımı - Kullanıcıların eski fotoğraflarına nostaljik bir filtre ekleyerek anılarını paylaşması - Kamera mağazasının Reels'inde \"Geçmişi Yansıt\" filtresi tanıtımı",
+  "\"Kardan Adam\" ses efekti - Kış temalı kısa videolarda bu sesin kullanılması, özellikle hediye paketleme anlarında - Teknoloji mağazası, yeni kamera kutularını bu sesle açma videosu",
+  "\"Mutfak Dansı\" trendi - TikTok'ta yemek yaparken dans edilen bir format, özellikle çiftler arasında popüler - Hediye mağazası, çiftlere hediye kutusunu dans ettirerek sunma Reels'i",
+  "\"Retro Oyun Maratonu\" - Eski konsollarla oynanan turnuvalar, nostalji ve oyun teması - Kamera mağazası, retro fotoğraf makinesi tanıtımıyla birleştirilmiş video",
+  "\"Kamera Selfie Çekimi\" - Kullanıcıların yeni kamera ile yaratıcı selfie'ler paylaşması - Kamera mağazasının yeni modelini gösteren Reels",
+  "\"Sokak Lezzeti\" akımı - Yerel sokak yemekleriyle ilgili hızlı videolar, özellikle maç günlerinde - Hediye mağazası, maç temalı hediye paketleri tanıtımı",
+  "\"Yeni Yıl Girişi\" trendi - 2027'ye hazırlık için hediye ve teknoloji önerileri - Kamera mağazasının yeni yıl kampanya Reels'i",
+  "\"Kış Fırtınası\" ses efekti - Kış manzaraları ve dış mekan çekimlerinde kullanılan ses - Kamera mağazası, soğuk hava dayanıklı ekipman tanıtımı",
+  "\"Çiftler Challenge\" - Çiftlerin aynı anda aynı hareketi yapması, genelde hediye açma anı | Hediye mağazası, çiftlere özel set tanıtımı",
+  "\"Nostalji Müzikleri\" - 2000'li yılların şarkılarının yeniden popülerleşmesi, video formatında eski anıları canlandırma - Kamera mağazası, eski model fotoğraf makinesi ile nostaljik çekimler"
+ ],
+ "uyarilar": [],
+ "fikirler": [
+  {
+   "tur": "kisa",
+   "baslik": "Mutfakta Yılbaşı Dansı",
+   "kalip": "Trend etiketi",
+   "referans": null,
+   "gundem_no": 3,
+   "urun": "MagSafe arka ekran",
+   "kim": "ikisi",
+   "ilk_2_saniye": "Sude ve Taha mutfakta arka kamerayla kendilerini MagSafe arka ekranda görerek oynuyorlar",
+   "ekran_yazisi": "arka kamerayla çekilirken mutfakta ne kadar şebekleştiğimizi kimse bilmemeli 🤫",
+   "cekim": [
+    "Mutfakta tezgâh önünde Taha ve Sude eğlenceli mutfak dansı ritmine uyup oynuyor",
+    "Sude MagSafe arka ekrana bakarak saçını düzeltip kadrajı kontrol ediyor",
+    "İkisi birden ekrandaki görüntüye bakıp kahkaha atıyor"
+   ],
+   "sure": "9 sn",
+   "ses": "Mutfak Dansı trend sesi",
+   "aciklama": "Mutfakta yemek yaparken bile kadrajdan çıkamayanlar online mı? 💃🕺 Sen kiminle böyle şebekleşirsin, etiketle!",
+   "zorluk": 1,
+   "id": "2026-12-29-1"
+  },
+  {
+   "tur": "kisa",
+   "baslik": "Çiftler Hediye Yarışı",
+   "kalip": "Yarış",
+   "referans": null,
+   "gundem_no": 9,
+   "urun": "Retro el konsolu",
+   "kim": "ikisi",
+   "ilk_2_saniye": "Taha ve Sude gözleri kapalı birbirlerine hediye kutusu uzatıyor",
+   "ekran_yazisi": "gözü kapalı hediye seçme challenge ama erkek tarafı kazandı 🎮",
+   "cekim": [
+    "İkisi de gözlerini kapatıp arkalarındaki hediye kutularından birini seçiyor",
+    "Taha kutudan çıkan Retro el konsolunu açıp hemen oynamaya başlıyor",
+    "Sude 'bana niye bu geldi' der gibi elindeki sıradan eşyaya bakıp gülüyor"
+   ],
+   "sure": "11 sn",
+   "ses": "eğlenceli trend ses",
+   "aciklama": "Şansına Retro el konsolu çıkan erkek mutluluğu diye bir gerçek var 🤭 Sen hangi hediyeyi seçerdin?",
+   "zorluk": 1,
+   "id": "2026-12-29-2"
+  },
+  {
+   "tur": "kisa",
+   "baslik": "2027'ye 10 Saniye Kala",
+   "kalip": "Paylaşım tetikleyici",
+   "referans": null,
+   "gundem_no": 7,
+   "urun": "8K kamera",
+   "kim": "Taha",
+   "ilk_2_saniye": "Yılbaşı ağacının yanında 8K kameranın ekranında geri sayım ve konfeti görüntüsü",
+   "ekran_yazisi": "2027'ye girerken ilk sarılacağın kişiye bu reels'i gönder 🎆",
+   "cekim": [
+    "Yılbaşı süsleri ve ışıklar arkada odak dışı bulanık duruyor",
+    "Elde duran 8K kameranın net ekranında Taha ve Sude'nin 12'ye girerken birbirine sarılma anı oynuyor",
+    "Kamera ekranına yakınlaşarak video bitiyor"
+   ],
+   "sure": "8 sn",
+   "ses": "duygusal yeni yıl geri sayım trend müziği",
+   "aciklama": "Yeni yıla kiminle girmek istiyorsan ona sessizce bu Reels'i gönder, o mesajı alacaktır 🤍✨",
+   "zorluk": 1,
+   "id": "2026-12-29-3"
+  },
+  {
+   "tur": "kisa",
+   "baslik": "Sessizliğin Ses Kaydı",
+   "kalip": "Önce/sonra",
+   "referans": null,
+   "urun": "Kablosuz mikrofon",
+   "kim": "Taha",
+   "ilk_2_saniye": "Taha kalabalık caddede konuşuyor ama ses aşırı rüzgârlı ve cızırtılı",
+   "ekran_yazisi": "mikrofonsuz vs kablosuz mikrofon takınca 🎙️",
+   "cekim": [
+    "Taha kalabalık caddede mikrofonsuz konuşur, arkadaki araç sesleri sözlerini bastırır",
+    "Yakasındaki kablosuz mikrofonu gösterip parmağıyla tık tık yapar",
+    "Ses anında kristal netliğine geçer ve Taha fısıldayarak konuşsa bile pürüzsüz duyulur"
+   ],
+   "sure": "10 sn",
+   "ses": "Orijinal konuşma ve ses efekti",
+   "aciklama": "Rüzgâr ve sokak gürültüsü videolarını mahvetmesin 🤫 İçerik üreten sevgiline alınacak en mantıklı hediye!",
+   "zorluk": 1,
+   "id": "2026-12-29-4"
+  },
+  {
+   "tur": "kisa",
+   "baslik": "Çantadan Çıkan Renkler",
+   "kalip": "Sahiplenme POV'u",
+   "referans": 1,
+   "urun": "Dijital kamera",
+   "kim": "Sude",
+   "ilk_2_saniye": "Sude'nin minik çantasından pembe ve sarı dijital kamera çıkıyor",
+   "ekran_yazisi": "çantamın içindeki minik neşe kaynaklarım 🎀",
+   "cekim": [
+    "Sude kafede otururken çantasının fermuarını açıyor",
+    "İçinden iki tane pastel renkli dijital kamera çıkarıp masaya koyuyor",
+    "Kameranın tekini açıp flaşla masadaki tatlıyı çekiyor"
+   ],
+   "sure": "7 sn",
+   "ses": "tatlı trend ses",
+   "aciklama": "Çantada ağır makine taşıma devri bitti 🥹 Bunlardan hangisi senin tarzın? Sevgiline işaret çakmak için etiketle 💖",
+   "zorluk": 1,
+   "id": "2026-12-29-5",
+   "referans_url": "https://www.instagram.com/reel/DWE5gJsDA_5/"
+  }
+ ],
+ "uretildi": "2026-12-29T08:30+03:00",
+ "yogun": false,
+ "son_no": 5
+}
