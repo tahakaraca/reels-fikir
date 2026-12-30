@@ -1,0 +1,125 @@
+{
+ "tarih": "2026-12-30",
+ "kaynak": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "gundem": [
+  "Wearing vs Styling",
+  "Kızların GTA 6'sı",
+  "Yılbaşı ipuçları",
+  "2026 Wrapped",
+  "Güneş aynı",
+  "You Make My Dreams",
+  "Huss huss huss",
+  "Christmas Vibes",
+  "My Moon My Man",
+  "Vogue"
+ ],
+ "uyarilar": [],
+ "fikirler": [
+  {
+   "tur": "kisa",
+   "baslik": "2026'dan 2027'ye biz",
+   "kalip": "2026 Wrapped",
+   "urun": "8K kamera",
+   "kim": "ikisi",
+   "ilk_2_saniye": "kameranın ekranında hızlı akan yılın özet görüntüleri",
+   "ekran_yazisi": "2026'nın tüm anıları bu 8K karelerde",
+   "cekim": [
+    "yıl boyunca çekilen en iyi 5 anın ekrandan geçişi",
+    "Taha ve Sude'nin 12'ye 1 kala kameraya el sallaması",
+    "kapanışta kameranın netliği ile 2027'ye giriş mesajı"
+   ],
+   "sure": "15 sn",
+   "ses": "nostaljik ve umutlu bir piyano müziği",
+   "aciklama": "2026'nın özeti 8K netliğinde 🥹 Sizin yılınız nasıldı? En sevdiğin anını yaz, birlikte hatırlayalım.",
+   "zorluk": 3,
+   "gundem_no": 4,
+   "referans": null,
+   "id": "2026-12-30-1"
+  },
+  {
+   "tur": "kisa",
+   "baslik": "Yılbaşı kombinini değil kadrajını seç",
+   "kalip": "Wearing vs Styling",
+   "urun": "dijital kamera",
+   "kim": "Sude",
+   "ilk_2_saniye": "Sude şık bir elbiseyle aynaya bakıyor, elinde kamera var",
+   "ekran_yazisi": "kombin mi daha önemli, o anı ölümsüzleştiren kadraj mı?",
+   "cekim": [
+    "Sude'nin farklı aksesuarlar ve çantayla kombin denemeleri",
+    "Sude'nin çantasına dijital kamerayı yerleştirdiği an",
+    "kamera ile aynada flaşlı bir selfie çekimi"
+   ],
+   "sure": "12 sn",
+   "ses": "hareketli pop müzik",
+   "aciklama": "Kombin tamam ama kadraj eksikse olmaz 🎀 Dijital kamerasız yılbaşı partisine gitmeyenleri görelim.",
+   "zorluk": 2,
+   "gundem_no": 1,
+   "referans": null,
+   "id": "2026-12-30-2"
+  },
+  {
+   "tur": "kisa",
+   "baslik": "Aksiyon nerede, biz orada",
+   "kalip": "Sahiplenme POV'u",
+   "urun": "aksiyon kamerası",
+   "kim": "Taha",
+   "ilk_2_saniye": "Taha aksiyon kamerasını kaska takarken görünüyor",
+   "ekran_yazisi": "hayatın tam merkezinde, aksiyonun tam üstünde",
+   "cekim": [
+    "kaskın üzerine kameranın takılış anı",
+    "sokakta yürürken veya bisikletteki POV görüntüsü",
+    "Taha'nın kamerayı kasktan çıkarıp Sude'ye gösterdiği an"
+   ],
+   "sure": "10 sn",
+   "ses": "enerjik beat",
+   "aciklama": "Macera dolu bir yıl bizi bekliyor 🚀 Aksiyonu kaydetmeyi seven arkadaşını etiketle.",
+   "zorluk": 2,
+   "referans": null,
+   "id": "2026-12-30-3"
+  },
+  {
+   "tur": "kisa",
+   "baslik": "Selfie'de profesyonel dokunuş",
+   "kalip": "Ürün sihri",
+   "urun": "MagSafe arka ekran",
+   "kim": "ikisi",
+   "ilk_2_saniye": "telefonun arka kamerasıyla çekim yapılırken ekrana Sude'nin baktığı görülüyor",
+   "ekran_yazisi": "arka kameranın kalitesi, ön kameranın rahatlığı",
+   "cekim": [
+    "MagSafe ekranın telefona takılma anı",
+    "Taha ve Sude'nin telefonun arkasından kendilerini görerek net selfie çekmesi",
+    "çekilen fotoğrafın mükemmel sonuçları"
+   ],
+   "sure": "8 sn",
+   "ses": "tık sesi ve modern ritim",
+   "aciklama": "Artık arka kamera çekimlerinde 'çıktı mı, kadrajda mıyım?' derdi bitti ✨ Teknoloji harikası işte bu.",
+   "zorluk": 1,
+   "referans": null,
+   "id": "2026-12-30-4"
+  },
+  {
+   "tur": "kisa",
+   "baslik": "Retro gecesi kimin olacak",
+   "kalip": "Yarış",
+   "urun": "retro el konsolu",
+   "kim": "Taha ve Sude",
+   "ilk_2_saniye": "Taha ve Sude el konsoluyla oyun oynarken ekran yansıyor",
+   "ekran_yazisi": "yılbaşı gecesi skor kavgası başladı",
+   "cekim": [
+    "Taha'nın konsolu kaptığı an",
+    "Sude'nin eline alıp skoru geçtiği an",
+    "ikisinin birbirine gülerek bakması ve konsolu paylaşamaması"
+   ],
+   "sure": "12 sn",
+   "ses": "retro oyun ses efektleri",
+   "aciklama": "Yılbaşı gecesi en sevdiğinle yapılacak en iyi şey 🕹️ Kim daha iyi oynuyor? Yorumlarda kapışın.",
+   "zorluk": 1,
+   "referans": null,
+   "id": "2026-12-30-5"
+  }
+ ],
+ "uretildi": "2026-12-30T08:30+03:00",
+ "yogun": false,
+ "son_no": 5
+}
